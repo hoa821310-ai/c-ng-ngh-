@@ -1,0 +1,1011 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Ôn tập KTCK1 – Công nghệ 11 (Cơ khí chế tạo)</title>
+<style>
+:root{
+  --bg:#f3f5fa; --surface:#ffffff; --surface2:#eef2f9; --ink:#172033; --muted:#566175; --line:#d6deea;
+  --accent:#2457d6; --accent-ink:#ffffff; --accent-soft:#e3ebff;
+  --ok:#15803d; --ok-soft:#dcf5e4; --bad:#c62828; --bad-soft:#fde4e4; --warn:#a24a06; --warn-soft:#fff1d6;
+  --shadow:0 1px 2px rgba(23,32,51,.06),0 4px 14px rgba(23,32,51,.06);
+  --radius:16px;
+  color-scheme: light dark;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#0e131b; --surface:#161d28; --surface2:#1e2736; --ink:#e8edf6; --muted:#9eaabd; --line:#2d3849;
+    --accent:#7aa5ff; --accent-ink:#0b1220; --accent-soft:#1c2c52;
+    --ok:#4ade80; --ok-soft:#12301f; --bad:#ff8a8a; --bad-soft:#3a1717; --warn:#fbbf24; --warn-soft:#3a2a0b;
+    --shadow:0 1px 2px rgba(0,0,0,.4),0 4px 14px rgba(0,0,0,.35);
+  }
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Noto Sans",sans-serif;
+  font-size:16px;line-height:1.5;overflow-x:hidden}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,summary:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.wrap{max-width:980px;margin:0 auto;padding:18px 14px 96px}
+h1{font-size:1.45rem;line-height:1.25;margin:4px 0 6px;letter-spacing:-.01em}
+h2{font-size:1.05rem;margin:0 0 10px}
+.sub{color:var(--muted);font-size:.9rem;font-style:italic;margin:0 0 16px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px;box-shadow:var(--shadow)}
+.sec{margin-top:22px}
+.sec>h2{display:flex;align-items:center;gap:8px;font-size:.8rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin:0 0 10px}
+.grid2{display:grid;gap:10px;grid-template-columns:1fr}
+@media(min-width:560px){.grid2{grid-template-columns:1fr 1fr}}
+.tile{display:flex;flex-direction:column;gap:4px;text-align:left;width:100%;min-height:76px;padding:14px 16px;border-radius:14px;border:1px solid var(--line);background:var(--surface);box-shadow:var(--shadow)}
+.tile:hover{border-color:var(--accent)}
+.tile b{font-size:1.02rem}
+.tile small{color:var(--muted);font-size:.86rem}
+.tile .meter{height:6px;border-radius:99px;background:var(--surface2);overflow:hidden;margin-top:6px}
+.tile .meter i{display:block;height:100%;background:var(--accent);border-radius:99px}
+.tile.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.tile.primary small{color:inherit;opacity:.85}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:46px;padding:10px 18px;border-radius:12px;border:1px solid var(--line);background:var(--surface);font-weight:600}
+.btn:hover{border-color:var(--accent)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.btn.danger{background:var(--bad);border-color:var(--bad);color:#fff}
+@media (prefers-color-scheme: dark){.btn.danger{color:#1b0a0a}}
+.btn.ghost{background:transparent}
+.btn[disabled]{opacity:.5;cursor:not-allowed}
+.btn.sm{min-height:38px;padding:6px 12px;font-size:.92rem;border-radius:10px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.row.between{justify-content:space-between}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:40px;padding:6px 14px;border-radius:99px;border:1px solid var(--line);background:var(--surface);font-weight:600;font-size:.95rem}
+.chip[aria-pressed="true"]{background:var(--accent-soft);border-color:var(--accent);color:var(--accent)}
+.lbl{font-size:.85rem;color:var(--muted);margin:12px 0 6px;font-weight:600}
+.swrow{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 0;border-top:1px solid var(--line)}
+.swrow:first-of-type{border-top:0}
+.swrow span small{display:block;color:var(--muted);font-size:.84rem}
+.sw{position:relative;flex:none;width:52px;height:30px;border-radius:99px;border:1px solid var(--line);background:var(--surface2);padding:0}
+.sw::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:var(--muted);transition:transform .15s}
+.sw[aria-checked="true"]{background:var(--accent);border-color:var(--accent)}
+.sw[aria-checked="true"]::after{transform:translateX(22px);background:var(--accent-ink)}
+.bar-prog{height:10px;border-radius:99px;background:var(--surface2);overflow:hidden}
+.bar-prog i{display:block;height:100%;background:var(--accent);border-radius:99px;transition:width .2s}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+.kpi{background:var(--surface2);border-radius:12px;padding:10px 8px;text-align:center}
+.kpi b{display:block;font-size:1.25rem}
+.kpi small{color:var(--muted);font-size:.78rem}
+.notice{background:var(--accent-soft);border:1px solid var(--accent);border-radius:14px;padding:12px 14px}
+
+/* quiz */
+.top{position:sticky;top:0;z-index:20;background:var(--bg);padding:10px 0 8px;margin:0 -14px;padding-left:14px;padding-right:14px;border-bottom:1px solid var(--line)}
+.top .in{max-width:980px;margin:0 auto}
+.top .ttl{font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0;flex:1}
+.timer{font-variant-numeric:tabular-nums;font-weight:700;padding:4px 10px;border-radius:99px;background:var(--surface2)}
+.timer.low{background:var(--bad-soft);color:var(--bad)}
+.quiz{display:grid;gap:14px;margin-top:14px}
+@media(min-width:900px){.quiz{grid-template-columns:minmax(0,1fr) 272px;align-items:start}.navpanel{position:sticky;top:84px}.navtoggle{display:none!important}}
+.navpanel{display:none;order:-1}
+.navpanel.open{display:block}
+@media(min-width:900px){.navpanel{display:block;order:0}}
+.qcard{padding:18px 16px}
+.qhead{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:10px}
+.tag{font-size:.78rem;font-weight:700;padding:3px 10px;border-radius:99px;background:var(--surface2);color:var(--muted)}
+.tag.t{background:var(--accent-soft);color:var(--accent)}
+.qno{font-weight:800;font-size:1.05rem}
+.mark{margin-left:auto;min-width:44px;min-height:44px;border-radius:12px;border:1px solid var(--line);background:var(--surface);font-size:1.3rem;line-height:1}
+.mark[aria-pressed="true"]{color:#d99100;border-color:#d99100;background:var(--warn-soft)}
+.qtext{font-size:1.08rem;line-height:1.55;margin:4px 0 14px;overflow-wrap:anywhere}
+.opts{display:grid;gap:10px}
+.opt{display:flex;gap:12px;align-items:flex-start;text-align:left;width:100%;min-height:54px;padding:12px 14px;border-radius:14px;border:2px solid var(--line);background:var(--surface);font-size:1.04rem;overflow-wrap:anywhere}
+.opt .L{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--surface2);font-weight:800;font-size:.9rem}
+.opt:hover{border-color:var(--accent)}
+.opt.sel{border-color:var(--accent);background:var(--accent-soft)}
+.opt.sel .L{background:var(--accent);color:var(--accent-ink)}
+.opt.right{border-color:var(--ok);background:var(--ok-soft)}
+.opt.right .L{background:var(--ok);color:#fff}
+.opt.wrong{border-color:var(--bad);background:var(--bad-soft)}
+.opt.wrong .L{background:var(--bad);color:#fff}
+.opt.locked{cursor:default}
+.opt.locked:hover{border-color:var(--line)}
+.opt.right.locked:hover{border-color:var(--ok)}
+.opt.wrong.locked:hover{border-color:var(--bad)}
+.opt.sel.locked:hover{border-color:var(--accent)}
+.fb{margin-top:14px;border-radius:14px;padding:12px 14px;border:1px solid var(--line);background:var(--surface2)}
+.fb.ok{background:var(--ok-soft);border-color:var(--ok)}
+.fb.bad{background:var(--bad-soft);border-color:var(--bad)}
+.fb strong{display:block;margin-bottom:4px}
+.fb.ok strong{color:var(--ok)}.fb.bad strong{color:var(--bad)}
+.why{margin-top:8px}
+.why b{color:var(--muted);font-size:.8rem;text-transform:uppercase;letter-spacing:.06em}
+.unc{margin-top:10px;padding:10px 12px;border-radius:12px;background:var(--warn-soft);border:1px solid var(--warn);color:var(--warn);font-size:.94rem}
+.tblwrap{overflow-x:auto;margin:0 0 14px;border:1px solid var(--line);border-radius:12px;-webkit-overflow-scrolling:touch}
+table.dt{border-collapse:collapse;min-width:100%;font-size:.96rem}
+table.dt th,table.dt td{padding:8px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+table.dt th{background:var(--surface2);white-space:nowrap}
+table.dt tr:last-child td{border-bottom:0}
+.imgs{display:flex;flex-wrap:wrap;gap:12px;margin:0 0 10px}
+.imgs figure{margin:0;max-width:100%;text-align:center}
+.imgs img{display:block;max-width:100%;height:auto;border-radius:10px;border:1px solid var(--line);background:#fff}
+.imgs figcaption{font-size:.8rem;color:var(--muted);margin-top:4px}
+.fig{border:1px dashed var(--muted);border-radius:12px;padding:10px 12px;margin:0 0 14px;background:var(--surface2);font-size:.95rem}
+.fig b{display:block;font-size:.76rem;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);margin-bottom:2px}
+.stmt{border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:10px;background:var(--surface)}
+.stmt.cur{border-color:var(--accent)}
+.stmt.ok{border-color:var(--ok);background:var(--ok-soft)}
+.stmt.bad{border-color:var(--bad);background:var(--bad-soft)}
+.stmt .t{display:flex;gap:8px;overflow-wrap:anywhere}
+.stmt .t b{flex:none}
+.tfb{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.tfbtn{min-height:48px;border-radius:12px;border:2px solid var(--line);background:var(--surface);font-weight:700;font-size:1rem}
+.tfbtn:hover{border-color:var(--accent)}
+.tfbtn.sel{border-color:var(--accent);background:var(--accent-soft);color:var(--accent)}
+.tfbtn.right{border-color:var(--ok);background:var(--ok);color:#fff}
+.tfbtn.wrong{border-color:var(--bad);background:var(--bad);color:#fff}
+@media (prefers-color-scheme: dark){.tfbtn.right,.tfbtn.wrong{color:#0b1220}}
+.tfbtn.locked{cursor:default}
+.stmt .why{font-size:.94rem}
+.hint{color:var(--muted);font-size:.86rem;margin-top:8px}
+.keys{display:none;color:var(--muted);font-size:.8rem;margin-top:12px}
+@media (hover:hover) and (pointer:fine){.keys{display:block}}
+
+.navpanel .card{padding:14px}
+.ngrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(42px,1fr));gap:6px}
+.nb{position:relative;min-height:42px;border-radius:10px;border:1px solid var(--line);background:var(--surface);font-weight:700;font-size:.9rem;padding:0}
+.nb.done{background:var(--accent-soft);border-color:var(--accent);color:var(--accent)}
+.nb.ok{background:var(--ok);border-color:var(--ok);color:#fff}
+.nb.bad{background:var(--bad);border-color:var(--bad);color:#fff}
+.nb.skip{border-style:dashed;border-color:var(--bad);color:var(--bad)}
+.nb.part{background:linear-gradient(135deg,var(--ok) 50%,var(--bad) 50%);border-color:var(--line);color:#fff;text-shadow:0 0 3px rgba(0,0,0,.6)}
+@media (prefers-color-scheme: dark){.nb.ok,.nb.bad{color:#0b1220}}
+.nb.cur{outline:3px solid var(--ink);outline-offset:1px}
+.nb.mk::after{content:"★";position:absolute;top:-6px;right:-3px;font-size:.8rem;color:#d99100;text-shadow:0 0 2px var(--surface)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 12px;margin-top:12px;font-size:.78rem;color:var(--muted)}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:4px;border:1px solid var(--line);vertical-align:-2px;margin-right:4px}
+.legend .a{background:var(--accent-soft);border-color:var(--accent)}.legend .o{background:var(--ok)}.legend .b{background:var(--bad)}
+.legend .p{background:linear-gradient(135deg,var(--ok) 50%,var(--bad) 50%)}
+
+.dock{position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--surface);border-top:1px solid var(--line);padding:8px 12px calc(8px + env(safe-area-inset-bottom))}
+.dock .in{max-width:980px;margin:0 auto;display:grid;grid-template-columns:1fr auto 1fr;gap:8px;align-items:center}
+.dock .btn{width:100%;min-height:50px;white-space:nowrap}
+.dock .mid{display:flex;gap:8px}
+.dock .mid .btn{width:auto;padding:10px 14px}
+
+/* result */
+.hero{text-align:center;padding:22px 16px}
+.score{font-size:3rem;font-weight:800;line-height:1.1;letter-spacing:-.02em}
+.score small{font-size:1.1rem;color:var(--muted);font-weight:600}
+.hero p{margin:6px 0 0;color:var(--muted)}
+.rev{border:1px solid var(--line);border-radius:14px;background:var(--surface);margin-bottom:10px;overflow:hidden}
+.rev>summary{list-style:none;cursor:pointer;padding:12px 14px;display:flex;gap:10px;align-items:flex-start;min-height:48px}
+.rev>summary::-webkit-details-marker{display:none}
+.rev>summary::before{content:"▸";color:var(--muted);flex:none}
+.rev[open]>summary::before{content:"▾"}
+.rev .sm{flex:1;min-width:0;overflow-wrap:anywhere}
+.rev .res{flex:none;font-size:.82rem;font-weight:700;padding:2px 8px;border-radius:99px;background:var(--bad-soft);color:var(--bad)}
+.rev .body{padding:0 12px 12px}
+.brow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;align-items:center;margin:8px 0;font-size:.92rem}
+.brow .bar-prog{grid-column:1 / -1}
+.brow .bar-prog i.g{background:var(--ok)}
+.list{margin:0;padding:0;list-style:none}
+.list li{padding:10px 0;border-top:1px solid var(--line);display:flex;gap:10px;justify-content:space-between;align-items:flex-start}
+.list li:first-child{border-top:0}
+.list .tx{min-width:0;overflow-wrap:anywhere}
+.list .tx small{color:var(--muted)}
+
+/* knowledge */
+.kn details{border:1px solid var(--line);border-radius:14px;background:var(--surface);margin-bottom:10px;overflow:hidden}
+.kn summary{cursor:pointer;padding:14px;font-weight:700;list-style:none;display:flex;justify-content:space-between;gap:10px;min-height:52px;align-items:center}
+.kn summary::-webkit-details-marker{display:none}
+.kn summary::after{content:"+";font-size:1.4rem;color:var(--muted)}
+.kn details[open] summary::after{content:"–"}
+.kn .kb{padding:0 16px 14px}
+.kn ul{margin:6px 0;padding-left:20px}
+.kn li{margin:6px 0}
+.kn h3{font-size:.95rem;margin:12px 0 4px;color:var(--accent)}
+
+/* modal */
+.ov{position:fixed;inset:0;z-index:100;background:rgba(8,12,20,.55);display:grid;place-items:center;padding:16px}
+.dlg{width:min(440px,100%);background:var(--surface);color:var(--ink);border-radius:18px;border:1px solid var(--line);padding:20px;box-shadow:0 20px 60px rgba(0,0,0,.4);max-height:90vh;overflow:auto}
+.dlg h3{margin:0 0 8px;font-size:1.15rem}
+.dlg p{margin:0 0 16px;color:var(--muted)}
+.dlg .acts{display:flex;flex-wrap:wrap;gap:10px;justify-content:flex-end}
+.dlg .acts .btn{flex:1 1 120px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media(max-width:380px){h1{font-size:1.25rem}.score{font-size:2.5rem}.qcard{padding:14px 12px}}
+@media (prefers-reduced-motion: reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div id="modal-root"></div>
+<script>
+(function(){
+'use strict';
+var DATA = {"mcq":[{"id":1,"topic":"KQ","q":"Ngành nào chế tạo máy công cụ và thiết bị phục vụ sản xuất?","opts":{"A":"Kĩ thuật điện.","B":"Kĩ thuật xây dựng.","C":"Công nghệ hoá học.","D":"Cơ khí chế tạo."},"ans":"D","why":"Cơ khí chế tạo là ngành chế tạo ra máy móc, thiết bị, máy công cụ phục vụ sản xuất và đời sống."},{"id":2,"topic":"KQ","q":"Việc cung cấp máy gặt cho nông dân thể hiện vai trò nào của cơ khí chế tạo?","opts":{"A":"Trang bị phương tiện sản xuất.","B":"Phân phối sản phẩm thu hoạch.","C":"Kiểm định chất lượng nông sản.","D":"Cung ứng nguyên liệu sản xuất."},"ans":"A","why":"Máy gặt là máy móc, phương tiện sản xuất do cơ khí chế tạo cung cấp cho ngành nông nghiệp."},{"id":3,"topic":"KQ","q":"Anh Bình tính kích thước trục và lập bản vẽ chi tiết, anh đang làm công việc nào?","opts":{"A":"Bảo dưỡng thiết bị.","B":"Gia công cơ khí.","C":"Lắp ráp cơ khí.","D":"Thiết kế cơ khí."},"ans":"D","why":"Tính toán kích thước và lập bản vẽ là công việc của thiết kế sản phẩm cơ khí."},{"id":4,"topic":"VL","q":"Tên gọi chung của các vật liệu dùng để chế tạo chi tiết máy là gì?","opts":{"A":"Vật liệu cơ khí.","B":"Sản phẩm cơ khí.","C":"Dụng cụ cơ khí.","D":"Thiết bị cơ khí."},"ans":"A","why":"Vật liệu dùng trong sản xuất cơ khí để tạo ra sản phẩm gọi chung là vật liệu cơ khí."},{"id":5,"topic":"VL","q":"Thép không gỉ thuộc nhóm vật liệu cơ khí nào?","opts":{"A":"Hợp kim đồng.","B":"Thép carbon.","C":"Thép hợp kim.","D":"Hợp kim nhôm."},"ans":"C","why":"Thép không gỉ là thép hợp kim (có chromium, nickel…) chống ăn mòn tốt."},{"id":6,"topic":"VL","q":"Một mẫu chất dẻo đã tạo hình xong, có thể làm mềm bằng nhiệt để tạo hình lại. Mẫu chất dẻo này thuộc loại vật liệu nào?","opts":{"A":"Nhựa nhiệt rắn.","B":"Cao su lưu hoá.","C":"Gốm kĩ thuật.","D":"Nhựa nhiệt dẻo."},"ans":"D","why":"Nhựa nhiệt dẻo mềm khi nung nóng và cứng lại khi nguội, có thể tạo hình lại nhiều lần."},{"id":7,"topic":"VL","q":"Vật liệu nào thường dùng làm săm (ruột) xe đạp?","opts":{"A":"Thép lá.","B":"Đồng thau.","C":"Cao su.","D":"Gang xám."},"ans":"C","why":"Săm xe cần đàn hồi tốt nên làm bằng cao su."},{"id":8,"topic":"VL","q":"Vật liệu nào được chế tạo với cấu trúc hạt đặc trưng ở kích thước vài phần tỉ mét?","opts":{"A":"Nhựa nhiệt dẻo.","B":"Thép carbon.","C":"Vật liệu nano.","D":"Gang hợp kim."},"ans":"C","why":"Vật liệu nano có cấu trúc hạt cỡ nanômét (một phần tỉ mét)."},{"id":9,"topic":"VL","q":"Hai mẫu cùng kích thước được uốn trong cùng điều kiện. Mẫu thứ nhất gãy khi mới uốn ít. Biểu hiện này gắn với tính chất nào?","opts":{"A":"Tính chịu ăn mòn.","B":"Tính dẫn nhiệt.","C":"Tính giòn.","D":"Tính dẫn điện."},"ans":"C","why":"Gãy khi biến dạng rất ít là biểu hiện của tính giòn."},{"id":10,"topic":"GC","q":"Công việc nào trực tiếp làm thay đổi kích thước của phôi theo bản vẽ?","opts":{"A":"Tiện mặt ngoài của trục.","B":"Vẽ mặt cắt của trục.","C":"Đo đường kính của trục.","D":"Lắp ổ bi lên trục."},"ans":"A","why":"Tiện là gia công cắt gọt, bóc bớt vật liệu làm thay đổi kích thước. Vẽ, đo, lắp không thay đổi kích thước phôi."},{"id":11,"topic":"GC","q":"Người thợ làm nóng chảy cục bộ hai mép thép để tạo liên kết sau khi nguội. Đó là phương pháp nào?","opts":{"A":"Hàn.","B":"Phay.","C":"Rèn.","D":"Đúc."},"ans":"A","why":"Hàn là làm nóng chảy cục bộ kim loại ở mối ghép để liên kết các chi tiết sau khi nguội."},{"id":12,"topic":"GC","q":"Phương pháp nào tạo phôi bằng cách rót kim loại lỏng vào khuôn?","opts":{"A":"Hàn.","B":"Rèn.","C":"Cán.","D":"Đúc."},"ans":"D","why":"Đúc là rót kim loại lỏng vào khuôn, để đông đặc thành phôi."},{"id":13,"topic":"GC","q":"Đầu vào là thanh thép, đầu ra là chốt cửa hoàn chỉnh. Hoạt động nào trực tiếp tạo hình thân chốt?","opts":{"A":"Kiểm tra chiều dài thân chốt.","B":"Lắp thân chốt vào vỏ.","C":"Bọc thân chốt để vận chuyển.","D":"Tiện thanh thép theo bản vẽ."},"ans":"D","why":"Chỉ tiện (gia công cắt gọt) mới trực tiếp tạo hình thân chốt từ thanh thép."},{"id":14,"topic":"SX","q":"Nhóm thợ ở xưởng lắp ráp vừa lắp xong một bánh xe đẩy. Khi quay thử, bánh cọ (cạ) vào khung. Muốn biết bánh có lắp lệch sang một bên hay không, nhóm thợ nên so sánh hai kích thước nào?","opts":{"A":"Bề rộng của lốp ở hai vị trí.","B":"Khe hở giữa bánh và khung ở hai bên.","C":"Đường kính của bánh theo hai phương.","D":"Độ dày của vành ở hai vị trí."},"ans":"B","why":"Bánh lệch sang một bên thì khe hở giữa bánh và khung ở hai bên sẽ không bằng nhau."},{"id":15,"topic":"GC","q":"Khi làm giá treo chìa khoá, nhóm thợ cần khoan hai lỗ có tâm cách nhau 40 mm theo bản vẽ. Dấu thứ nhất đúng vị trí, nhưng dấu thứ hai chỉ cách dấu thứ nhất 38 mm. Nhóm thợ nên làm gì trước khi khoan tiếp?","opts":{"A":"Giữ hai dấu, tăng đường kính mũi khoan.","B":"Giữ dấu thứ nhất, lấy dấu lại tâm lỗ thứ hai.","C":"Giữ hai dấu, giảm chiều sâu của cả hai lỗ.","D":"Di chuyển cả hai dấu khoan cùng chiều thêm 2 mm."},"ans":"B","why":"Dấu thứ nhất đúng nên giữ; dấu thứ hai sai phải lấy dấu lại cho đúng 40 mm rồi mới khoan."},{"id":16,"topic":"VL","q":"Thép và gang cùng thuộc nhóm nào?","opts":{"A":"Kẽm và hợp kim của kẽm.","B":"Đồng và hợp kim của đồng.","C":"Nhôm và hợp kim của nhôm.","D":"Sắt và hợp kim của sắt."},"ans":"D","why":"Thép và gang đều là hợp kim của sắt (Fe) và carbon."},{"id":17,"topic":"VL","q":"Cặp vật liệu nào cùng có sắt là thành phần chính?","opts":{"A":"Gang xám và đồng thau.","B":"Nhôm và thép hợp kim.","C":"Nhôm và đồng thanh.","D":"Gang xám và thép carbon."},"ans":"D","why":"Gang xám và thép carbon đều là hợp kim của sắt; đồng thau, đồng thanh là hợp kim đồng, nhôm là kim loại màu."},{"id":18,"topic":"GC","q":"Căn cứ vào sự hình thành phoi, gia công cơ khí được chia thành hai nhóm nào?","opts":{"A":"Thủ công và tự động.","B":"Thô và tinh.","C":"Có phoi và không phoi.","D":"Nóng và nguội."},"ans":"C","why":"Dựa vào sự hình thành phoi: gia công có phoi (cắt gọt) và gia công không phoi."},{"id":19,"topic":"GC","q":"Nhóm nào sau đây gồm ba phương pháp gia công cắt gọt?","opts":{"A":"Tiện, hàn, khoan.","B":"Tiện, phay, đúc.","C":"Tiện, phay, khoan.","D":"Rèn, phay, khoan."},"ans":"C","why":"Tiện, phay, khoan đều tạo phoi (cắt gọt). Hàn, đúc, rèn là gia công không phoi."},{"id":20,"topic":"GC","q":"Khi đúc một phôi gang đặc, người thợ cơ khí tiến hành rót gang lỏng vào khuôn. Sau khi gang đông đặc, hình dạng bên ngoài của phôi phụ thuộc trực tiếp vào yếu tố nào?","opts":{"A":"Hình dạng của lòng khuôn.","B":"Hình dạng bên ngoài khuôn.","C":"Nhiệt độ của gang lỏng.","D":"Tốc độ rót gang lỏng."},"ans":"A","why":"Vật đúc có hình dạng và kích thước của lòng khuôn."},{"id":21,"topic":"GC","q":"Dao nhiều lưỡi quay tròn để tạo rãnh trên phôi. Người thợ cơ khí đang thực hiện phương pháp nào?","opts":{"A":"Rèn.","B":"Tiện.","C":"Phay.","D":"Hàn."},"ans":"C","why":"Phay dùng dao phay nhiều lưỡi quay tròn để gia công mặt phẳng, rãnh…"},{"id":22,"topic":"GC","q":"Một xưởng cơ khí dùng tấm thép làm đế lắp động cơ. Mặt trên của tấm đế còn gồ ghề nên khi đặt động cơ lên tấm đế, động cơ bị nghiêng. Người thợ nên chọn cách gia công nào để động cơ nằm vững trên tấm đế?","opts":{"A":"Khoan lỗ bắt vít trên tấm đế.","B":"Phay mặt phẳng trên tấm đế.","C":"Phay rãnh dọc trên tấm đế.","D":"Khoan rộng các lỗ bắt vít."},"ans":"B","why":"Muốn mặt đế phẳng để đặt động cơ vững thì phay mặt phẳng."},{"id":23,"topic":"GC","q":"Trên máy tiện, bộ phận nào có các chấu để kẹp giữ phôi?","opts":{"A":"Mâm cặp.","B":"Thân máy.","C":"Bàn xe dao.","D":"Đài gá dao."},"ans":"A","why":"Mâm cặp có các chấu kẹp, dùng để gá phôi trên máy tiện."},{"id":24,"topic":"GC","q":"Từ phôi trụ có kích thước Ø24 cần tạo đoạn trụ kích thước Ø20 cùng trục. Chọn phương án gia công nào sau đây?","opts":{"A":"Phay rãnh dọc trục.","B":"Khoan lỗ dọc trục.","C":"Tiện mặt trụ ngoài.","D":"Tiện mặt đầu phôi."},"ans":"C","why":"Giảm đường kính ngoài của đoạn trụ là tiện mặt trụ ngoài."},{"id":25,"topic":"GC","q":"Trên máy khoan bàn, phôi được kẹp cố định. Khi tạo lỗ, mũi khoan chuyển động thế nào?","opts":{"A":"Quay và tiến dọc trục.","B":"Quay và tiến ngang trục.","C":"Chỉ trượt ngang trục.","D":"Chỉ trượt dọc trục."},"ans":"A","why":"Khi khoan, mũi khoan vừa quay tròn (chuyển động cắt) vừa tiến dọc trục (chuyển động tiến dao)."},{"id":26,"topic":"SX","q":"Lớp sơn phủ kín giúp bảo vệ vỏ máy bằng thép nhờ tác dụng nào?","opts":{"A":"Cách li thép với môi trường.","B":"Thay đổi thành phần lõi.","C":"Tăng độ dẻo lõi thép.","D":"Tăng độ cứng lõi thép."},"ans":"A","why":"Sơn phủ là biện pháp bảo vệ bề mặt: cách li thép với môi trường nên chống gỉ."},{"id":27,"topic":"GC","q":"Bản vẽ yêu cầu tiện trục có kích thước Ø20 mm. Quy trình yêu cầu bóc ít nhất 0,5 mm theo bán kính. Phôi tròn nào nhỏ nhất mà vẫn đáp ứng được yêu cầu chọn phôi?","opts":{"A":"Ø20,0 mm.","B":"Ø20,5 mm.","C":"Ø21,0 mm.","D":"Ø22,0 mm."},"ans":"C","why":"Đường kính phôi tối thiểu = 20 + 2 × 0,5 = 21,0 mm (bóc theo bán kính nên nhân đôi)."},{"id":28,"topic":"GC","q":"Giá móc có lỗ mồi đúng kích thước. Muốn bắt vít trực tiếp vào lỗ, cần làm gì tiếp theo?","opts":{"A":"Tiện ren ngoài vít.","B":"Taro ren trong lỗ.","C":"Dũa hai cạnh giá.","D":"Phay mặt ngoài giá."},"ans":"B","why":"Lỗ mồi được taro để tạo ren trong, sau đó mới bắt vít."},{"id":29,"topic":"GC","q":"Trong gia công phay, bộ phận nào thực hiện chuyển động quay để cắt vật liệu?","opts":{"A":"Dao phay.","B":"Thân máy.","C":"Ê tô.","D":"Bàn máy."},"ans":"A","why":"Khi phay, dao phay quay tròn (chuyển động cắt), phôi gá trên bàn máy tịnh tiến."},{"id":30,"topic":"GC","q":"Trong giờ thực hành, nhóm học sinh làm một hộp đựng dụng cụ có nắp bằng thép. Nhóm cần khoan hai lỗ trên nắp để lắp tay nắm. Hai lỗ phải nằm đối xứng qua điểm giữa nắp và cách nhau 80 mm để vừa với tay nắm. Trên đường lấy dấu đi qua điểm giữa nắp, nhóm nên đánh dấu hai tâm lỗ như thế nào?","opts":{"A":"Từ điểm giữa, đo sang mỗi bên 80 mm.","B":"Từ điểm giữa, đo sang mỗi bên 40 mm.","C":"Từ điểm giữa, đo sang trái 30 mm, sang phải 50 mm.","D":"Từ điểm giữa, đo sang trái 20 mm, sang phải 60 mm."},"ans":"B","why":"Đối xứng và cách nhau 80 mm nên mỗi tâm lỗ cách điểm giữa 80 : 2 = 40 mm."},{"id":31,"topic":"GC","q":"Xưởng cơ khí A đúc một phôi rồi giao tổ gia công tiện. Với tổ gia công tiện, vật đúc giữ vai trò gì?","opts":{"A":"Thiết bị đo.","B":"Phôi gia công.","C":"Dụng cụ cắt.","D":"Đồ gá dao."},"ans":"B","why":"Sản phẩm của công đoạn trước là phôi của công đoạn sau: vật đúc là phôi gia công của tổ tiện."},{"id":32,"topic":"VL","q":"Khi vệ sinh nắp bình nước, An lấy vòng đệm cao su ra, bóp nhẹ rồi thả tay. Vòng đệm trở lại gần như hình dạng ban đầu. Hiện tượng này cho thấy cao su có tính chất nào?","opts":{"A":"Tính dẻo.","B":"Tính đàn hồi.","C":"Độ cứng.","D":"Tính giòn."},"ans":"B","why":"Trở lại hình dạng ban đầu sau khi bỏ lực là tính đàn hồi."},{"id":33,"topic":"GC","q":"Khi tiện, phần kim loại tách khỏi thanh thép thành dải được gọi là gì?","opts":{"A":"Phoi.","B":"Khuôn.","C":"Phôi.","D":"Lõi."},"ans":"A","why":"Phoi là phần kim loại bị tách ra khi cắt gọt. Phôi (có dấu mũ) là vật liệu ban đầu để gia công."},{"id":34,"topic":"GC","q":"Người thợ cơ khí căn cứ chủ yếu vào tài liệu nào để biết hình dạng và kích thước cần gia công?","opts":{"A":"Bản vẽ chi tiết.","B":"Sổ giao ca máy.","C":"Phiếu nhận thiết bị.","D":"Phiếu giao vật tư."},"ans":"A","why":"Hình dạng, kích thước và yêu cầu kĩ thuật của chi tiết được thể hiện trên bản vẽ chi tiết."},{"id":35,"topic":"GC","q":"Xưởng cần tiện một chốt cửa bằng thép không gỉ, đường kính 16 mm. Bốn phôi tròn trong kho đều đủ chiều dài. Để sau khi tiện đạt đường kính yêu cầu, người thợ cần chọn phôi có đường kính lớn hơn 16 mm. Phôi nào phù hợp?","opts":{"A":"Thép không gỉ, đường kính 18 mm.","B":"Thép carbon, đường kính 18 mm.","C":"Thép không gỉ, đường kính 15 mm.","D":"Thép carbon, đường kính 15 mm."},"ans":"A","why":"Phải đúng vật liệu (thép không gỉ) và đường kính lớn hơn 16 mm."},{"id":36,"topic":"GC","q":"Cùng một chi tiết, sản xuất đơn chiếc và sản xuất hàng loạt có thể dùng cách gá khác nhau. Khi lập quy trình cần xét yếu tố nào?","opts":{"A":"Dạng sản xuất.","B":"Màu bản vẽ.","C":"Tên phân xưởng.","D":"Mã kho hàng."},"ans":"A","why":"Khi lập quy trình công nghệ gia công cần xác định dạng sản xuất (đơn chiếc, hàng loạt…)."},{"id":37,"topic":"SX","q":"Công đoạn nào nhằm thay đổi cơ tính của chi tiết thép sau gia công?","opts":{"A":"Đóng gói chi tiết.","B":"Ghi nhãn chi tiết.","C":"Đo chiều dài phôi.","D":"Nhiệt luyện chi tiết."},"ans":"D","why":"Nhiệt luyện làm thay đổi cơ tính (độ cứng, độ bền…) của kim loại."},{"id":38,"topic":"KQ","q":"Sản phẩm nào thuộc lĩnh vực cơ khí chế tạo?","opts":{"A":"Hạt nhựa nền.","B":"Quặng sắt thô.","C":"Máy bơm nước.","D":"Dầu nhớt bôi trơn."},"ans":"C","why":"Máy bơm nước là máy móc, thiết bị do cơ khí chế tạo tạo ra; còn lại là nguyên liệu hoặc sản phẩm hoá dầu."},{"id":39,"topic":"GC","q":"Thiết bị nào là máy công cụ dùng trong gia công cắt gọt?","opts":{"A":"Máy tiện.","B":"Máy phát điện.","C":"Máy nén khí.","D":"Máy bơm dầu."},"ans":"A","why":"Máy tiện là máy công cụ cắt gọt kim loại."},{"id":40,"topic":"KQ","q":"Trong khâu thu hoạch, sản phẩm nào trực tiếp thay sức người để cắt và đập lúa?","opts":{"A":"Máy sấy hạt sau thu hoạch.","B":"Máy nghiền thức ăn chăn nuôi.","C":"Máy bơm nước tưới ruộng.","D":"Máy gặt đập liên hợp."},"ans":"D","why":"Máy gặt đập liên hợp vừa cắt vừa đập lúa."},{"id":41,"topic":"GC","q":"Trên bản vẽ tỉ lệ 2:1, đường kính ghi Ø18. Đo kích thước trên bản vẽ được 36 mm. Xưởng dùng phôi Ø20 mm. Khi tiện, cần đạt đường kính nào?","opts":{"A":"20 mm.","B":"36 mm.","C":"9 mm.","D":"18 mm."},"ans":"D","why":"Con số ghi trên bản vẽ là kích thước thực của chi tiết, không phụ thuộc tỉ lệ vẽ. Phôi Ø20 chỉ là vật liệu ban đầu."},{"id":42,"topic":"GC","q":"Trình tự các bước cần thực hiện để gia công một chi tiết được thể hiện trong tài liệu nào?","opts":{"A":"Quy trình công nghệ gia công.","B":"Danh mục thiết bị trong xưởng.","C":"Bảng kê vật tư tồn kho.","D":"Phiếu giao nhận sản phẩm."},"ans":"A","why":"Quy trình công nghệ gia công ghi trình tự các bước gia công chi tiết."},{"id":43,"topic":"VL","q":"Một tấm composite gồm sợi thuỷ tinh nằm trong nhựa. Nhựa giữ vai trò gì?","opts":{"A":"Lõi khuôn.","B":"Vật liệu cốt.","C":"Vật liệu nền.","D":"Lớp phoi."},"ans":"C","why":"Nhựa là vật liệu nền (liên kết vật liệu cốt); sợi thuỷ tinh là vật liệu cốt (tăng độ bền)."},{"id":44,"topic":"VL","q":"Vật liệu nào có thể trở về hình dạng định trước khi gặp điều kiện nhiệt độ thích hợp?","opts":{"A":"Nhựa nhiệt rắn.","B":"Hợp kim nhớ hình.","C":"Gang xám thông dụng.","D":"Cao su tự nhiên."},"ans":"B","why":"Hợp kim nhớ hình là vật liệu mới, có khả năng trở lại hình dạng ban đầu khi gặp nhiệt độ thích hợp."},{"id":45,"topic":"VL","q":"Tổ gia công tiện cần chọn vật liệu làm con lăn. Các mẫu cùng kích thước, đều đáp ứng đủ độ bền. Khách ưu tiên con lăn nhẹ nhất. Nên đối chiếu tính chất nào?","opts":{"A":"Khả năng dẫn điện.","B":"Khối lượng riêng.","C":"Tính đàn hồi.","D":"Khả năng dẫn nhiệt."},"ans":"B","why":"Cùng kích thước thì vật liệu có khối lượng riêng nhỏ hơn sẽ nhẹ hơn."},{"id":46,"topic":"VL","q":"Chất dẻo thuộc nhóm vật liệu nào?","opts":{"A":"Sắt và hợp kim sắt.","B":"Kim loại và hợp kim màu.","C":"Vật liệu phi kim loại.","D":"Hợp kim nhớ hình."},"ans":"C","why":"Chất dẻo (nhựa nhiệt dẻo, nhựa nhiệt rắn) thuộc vật liệu phi kim loại."},{"id":47,"topic":"GC","q":"Một xưởng cơ khí ở Bình Tân cần làm một chốt trục thay cho chốt trục đã cũ của bánh xe đẩy hàng. Xưởng có hai loại phôi thép, cả hai đều có thể tiện thành chốt đúng bản vẽ. Phôi có đường kính gần với đường kính chốt hơn nên người thợ mất ít thời gian tiện hơn. Xưởng lập bảng chi phí để chọn phôi. Tính cả tiền mua phôi và tiền gia công, xưởng tiết kiệm được bao nhiêu khi chọn phương án có chi phí thấp hơn?","table":[["Chi phí để làm một chốt","Phôi A","Phôi B"],["Tiền mua phôi","20 000 đồng","24 000 đồng"],["Tiền gia công","12 000 đồng","6 000 đồng"]],"opts":{"A":"Chọn phôi A, tiết kiệm 2 000 đồng.","B":"Chọn phôi B, tiết kiệm 2 000 đồng.","C":"Chọn phôi A, tiết kiệm 4 000 đồng.","D":"Chọn phôi B, tiết kiệm 6 000 đồng."},"ans":"B","why":"Phôi A: 20 000 + 12 000 = 32 000 đồng. Phôi B: 24 000 + 6 000 = 30 000 đồng. Chọn phôi B, tiết kiệm 32 000 − 30 000 = 2 000 đồng."},{"id":48,"topic":"GC","q":"Dấu hiệu nào trực tiếp cho thấy vật liệu đang được cắt gọt?","opts":{"A":"Phoi tách khỏi phôi.","B":"Phôi nằm trong khuôn.","C":"Phôi được gá chặt.","D":"Phôi đổi màu sơn."},"ans":"A","why":"Cắt gọt là tách lớp kim loại khỏi phôi dưới dạng phoi."},{"id":49,"topic":"GC","q":"Phương pháp nào làm thay đổi hình dạng phôi chủ yếu nhờ lực nén gây biến dạng dẻo?","opts":{"A":"Tiện.","B":"Rèn.","C":"Phay.","D":"Khoan."},"ans":"B","why":"Rèn là gia công áp lực: dùng lực làm kim loại biến dạng dẻo để tạo hình. Tiện, phay, khoan là cắt gọt."},{"id":50,"topic":"GC","q":"Trên máy khoan bàn và máy phay thông thường, bộ phận nào thực hiện chuyển động cắt chính và chuyển động đó có dạng gì?","opts":{"A":"Dụng cụ cắt tịnh tiến.","B":"Dụng cụ cắt quay tròn.","C":"Phôi gia công tịnh tiến.","D":"Phôi gia công quay tròn."},"ans":"B","why":"Mũi khoan và dao phay là dụng cụ cắt, quay tròn để thực hiện chuyển động cắt chính."},{"id":51,"topic":"GC","q":"Một xưởng cần làm thân máy bơm bằng gang. Bên trong thân máy có đường dẫn nước uốn cong. Xưởng muốn tạo sẵn đường dẫn này ngay khi chế tạo phôi. Người thợ nên chọn phương pháp nào?","opts":{"A":"Rèn trong khuôn.","B":"Hàn ghép các tấm.","C":"Tiện từ thanh gang đặc.","D":"Đúc trong khuôn cát."},"ans":"D","why":"Đúc tạo được vật có hình dạng phức tạp, kể cả lòng rỗng bên trong; gang có tính đúc tốt."},{"id":52,"topic":"GC","q":"Thanh thép chuẩn bị đưa lên máy tiện để làm trục gọi là gì?","opts":{"A":"Phôi.","B":"Dao.","C":"Khuôn.","D":"Phoi."},"ans":"A","why":"Vật liệu ban đầu đưa vào gia công là phôi."},{"id":53,"topic":"KQ","q":"Việc theo dõi độ rung của máy công cụ định kì để phát hiện hư hỏng sớm thuộc công việc nào?","opts":{"A":"Thiết kế sản phẩm.","B":"Gia công chi tiết.","C":"Bảo dưỡng thiết bị.","D":"Lắp ráp sản phẩm."},"ans":"C","why":"Bảo dưỡng, sửa chữa gồm kiểm tra, chẩn đoán, theo dõi thường xuyên để ngăn ngừa hỏng hóc."},{"id":54,"topic":"VL","q":"Đồng thường được dùng làm lõi dây điện. Tính chất nào của đồng giúp dòng điện đi qua lõi dây dễ dàng?","opts":{"A":"Tính dẫn nhiệt.","B":"Tính đàn hồi.","C":"Tính dẻo.","D":"Tính dẫn điện."},"ans":"D","why":"Đồng dẫn điện tốt nên dùng làm lõi dây điện."},{"id":55,"topic":"GC","q":"Thợ tiện cần làm phẳng mặt đầu thanh trụ tròn đang gá trên mâm cặp của máy tiện. Nên cho dao chạy theo hướng nào?","opts":{"A":"Nghiêng theo mặt côn.","B":"Dọc theo mặt trụ.","C":"Ngang qua mặt đầu.","D":"Dọc theo rãnh then."},"ans":"C","why":"Tiện mặt đầu: dao chạy ngang (vuông góc với trục phôi) qua mặt đầu."},{"id":56,"topic":"VL","q":"Mẫu thép bị lõm ít hơn mẫu đồng dưới cùng điều kiện thử bằng đầu thử. Tính chất nào đang được so sánh?","opts":{"A":"Độ dẻo.","B":"Độ cứng.","C":"Độ dẫn nhiệt.","D":"Độ dai."},"ans":"B","why":"Độ cứng là khả năng chống lại sự lún, lõm khi có vật cứng hơn tác dụng lên bề mặt."},{"id":57,"topic":"GC","q":"Xưởng cơ khí cần tiện chốt dài 80 mm. Quy trình yêu cầu tiện bỏ ít nhất 1 mm ở mỗi đầu. Trong các phôi cùng vật liệu, phôi nào ngắn nhất mà vẫn đủ chiều dài?","opts":{"A":"84 mm.","B":"82 mm.","C":"81 mm.","D":"80 mm."},"ans":"B","why":"Chiều dài phôi tối thiểu = 80 + 1 + 1 = 82 mm."},{"id":58,"topic":"SX","q":"Một vỏ máy làm bằng thép được yêu cầu chống gỉ bằng lớp phủ. Sau gia công, phương án nào đáp ứng trực tiếp yêu cầu?","opts":{"A":"Đo kiểm rồi đóng hộp.","B":"Làm sạch rồi sơn phủ.","C":"Lấy dấu rồi khoan lỗ.","D":"Gá phôi rồi tiện mặt."},"ans":"B","why":"Làm sạch bề mặt rồi sơn phủ là biện pháp bảo vệ bề mặt chống gỉ."},{"id":59,"topic":"SX","q":"Sau khi sản phẩm đã lắp ráp và kiểm tra đạt yêu cầu kĩ thuật, bước nào chuẩn bị sản phẩm cho vận chuyển?","opts":{"A":"Chế tạo phôi thép.","B":"Gia công bề mặt.","C":"Đóng gói sản phẩm.","D":"Xử lí cơ tính."},"ans":"C","why":"Trong sơ đồ quá trình sản xuất cơ khí, bước cuối cùng sau kiểm tra là đóng gói sản phẩm."},{"id":60,"topic":"SX","q":"Một xưởng cơ khí ở Bình Tân vừa tiện xong một lô trục để lắp bánh xe đẩy hàng. Theo bản vẽ, đường kính tại vị trí lắp bánh phải từ 19,9 mm đến 20,0 mm. Trước khi giao trục cho tổ lắp ráp, người thợ đo lại một trục và xác nhận đường kính tại vị trí này là 19,8 mm. Người thợ nên xử lí trục này như thế nào?","opts":{"A":"Chấp nhận trục vì chỉ thiếu 0,1 mm.","B":"Lắp thử, nếu bánh quay thì chấp nhận.","C":"Tiện thêm để trục đạt kích thước yêu cầu.","D":"Đánh dấu và tách riêng trục chưa đạt."},"ans":"D","why":"19,8 mm nhỏ hơn giới hạn 19,9 mm nên không đạt. Tiện chỉ làm đường kính nhỏ thêm, không sửa được, nên phải đánh dấu và tách riêng (phế phẩm/chờ xử lí)."},{"id":61,"topic":"SX","q":"Lắp vòng bi và trục vào thân máy theo bản vẽ thuộc giai đoạn nào?","opts":{"A":"Chế tạo phôi.","B":"Gia công tạo hình.","C":"Bảo vệ bề mặt.","D":"Lắp ráp sản phẩm."},"ans":"D","why":"Tổ hợp các chi tiết thành sản phẩm hoàn chỉnh là lắp ráp sản phẩm."}],"tf":[{"id":62,"topic":"KQ","stem":"Một tiệm sửa xe ở Bình Tân nhận sửa chiếc xe đẩy hàng có bánh bị lắc ngang. Khi tháo bánh, người thợ thấy vòng bi đã mòn. Theo bản vẽ mà khách cung cấp, đoạn trục lắp vòng bi phải có đường kính từ 11,9 mm đến 12,0 mm. Người thợ đo đoạn trục này được 11,8 mm.","st":[{"t":"Dù đã thay vòng bi mới, người thợ vẫn cần sửa hoặc thay trục vì đoạn lắp vòng bi quá nhỏ.","a":true,"why":"11,8 mm nhỏ hơn giới hạn dưới 11,9 mm nên đoạn trục không đạt."},{"t":"Đường kính đo được 11,8 mm vẫn nằm trong khoảng cho phép của bản vẽ.","a":false,"why":"Khoảng cho phép là 11,9–12,0 mm; 11,8 mm nằm ngoài."},{"t":"Để xác định vị trí lắp vòng bi trên trục, người thợ chỉ cần xem bản vẽ chi tiết của vòng bi.","a":false,"why":"Vị trí lắp trên trục phải xem bản vẽ của trục (hoặc bản vẽ lắp), không phải chỉ bản vẽ vòng bi."},{"t":"Thay vòng bi đã mòn để bánh xe hoạt động bình thường là công việc sửa chữa.","a":true,"why":"Thay chi tiết hỏng để thiết bị hoạt động trở lại là sửa chữa thiết bị cơ khí."}]},{"id":63,"topic":"KQ","stem":"Một xưởng cơ khí ở Bình Tân làm tay đẩy mới cho xe chở hàng. Tay đẩy là một ống thép uốn thành hình chữ U. Khi lắp, người thợ đưa hai đầu chữ U vào hai ống chờ trên khung xe. Chị Lan lập bản vẽ, anh Minh uốn ống theo bản vẽ rồi lắp thử. Hai đầu tay đẩy chữ U cách nhau đúng 42 cm như bản vẽ, nhưng hai ống chờ trên khung chỉ cách nhau 40 cm. Các khoảng cách đều được đo từ tâm ống này đến tâm ống kia.","st":[{"t":"Làm một tay đẩy mới theo kích thước 42 cm trên bản vẽ hiện tại sẽ khắc phục được tình trạng lắp không vừa.","a":false,"why":"Lỗi nằm ở bản vẽ (42 cm khác 40 cm của ống chờ). Phải sửa bản vẽ về 40 cm rồi mới làm lại."},{"t":"Đưa hai chân tay đẩy vào hai ống chờ để lắp thử là công việc gia công cơ khí.","a":false,"why":"Đưa các chi tiết vào nhau để lắp thành sản phẩm là lắp ráp, không phải gia công."},{"t":"Khi uốn ống thép thành hình chữ U, anh Minh đã làm thay đổi hình dạng của phôi.","a":true,"why":"Uốn là gia công làm biến dạng, thay đổi hình dạng của phôi."},{"t":"Việc chị Lan xác định kích thước và lập bản vẽ tay đẩy thuộc công việc thiết kế cơ khí.","a":true,"why":"Xác định kích thước và lập bản vẽ là thiết kế sản phẩm cơ khí."}]},{"id":64,"topic":"GC","stem":"Một xưởng ở Thủ Đức đúc thân máy bơm bằng gang. Sau khi tháo khuôn, thợ thấy mặt lắp nắp còn thô. Bản vẽ yêu cầu mặt này phẳng để ép kín vòng đệm.","st":[{"t":"Mặt lắp nắp còn gồ ghề đạt yêu cầu vì thân máy bơm đã đúng hình dạng ngoài.","a":false,"why":"Bản vẽ yêu cầu mặt lắp phẳng để ép kín; còn gồ ghề thì chưa đạt dù hình dạng ngoài đúng."},{"t":"Có thể phay mặt lắp nắp rồi kiểm tra trước khi lắp.","a":true,"why":"Phay mặt phẳng làm mặt lắp phẳng, sau đó kiểm tra rồi mới lắp."},{"t":"Thân máy bơm sau khi gia công đúc là phôi của bước tiếp theo.","a":true,"why":"Sản phẩm của bước trước là phôi của bước sau (ở đây là phôi để phay mặt lắp nắp).","uncertainNote":"Đề gốc in là “phoi” (không dấu mũ). Nhiều khả năng là lỗi gõ của “phôi”. Nếu thầy/cô giữ đúng chữ “phoi” thì đáp án là Sai."},{"t":"Gang là vật liệu thuộc nhóm sắt và hợp kim của sắt.","a":true,"why":"Gang là hợp kim của sắt và carbon."}],"uncertain":true,"uncertainNote":"Ý c): đề gốc in “phoi” (không dấu mũ), có thể là lỗi gõ của “phôi”. Nếu đúng chữ “phoi” thì đáp án ý c là Sai."},{"id":65,"topic":"GC","stem":"Một xưởng ở Bình Tân tiện trục bậc từ thanh trụ tròn Ø26 mm. Hai đoạn trụ cần đạt Ø24 mm và Ø20 mm. Cả hai đường kính cùng lấy theo một trục.","st":[{"t":"Thanh trụ tròn Ø22 có thể chọn làm phôi để tiện thành cả hai đoạn trụ theo kích thước bản vẽ.","a":false,"why":"Phôi phải có đường kính lớn hơn đường kính lớn nhất của chi tiết (Ø24); Ø22 nhỏ hơn nên không đủ."},{"t":"Thanh trụ tròn ban đầu là phôi tiện.","a":true,"why":"Vật liệu ban đầu đưa lên máy tiện để gia công là phôi."},{"t":"Dao tiện quay quanh thanh thép để thực hiện chuyển động cắt chính trên máy tiện thông thường.","a":false,"why":"Trên máy tiện, phôi quay tròn (chuyển động cắt chính), dao tịnh tiến (chuyển động tiến dao)."},{"t":"Để tạo đoạn Ø20, phải bóc lớp kim loại dày 3 mm theo bán kính.","a":true,"why":"(26 − 20) : 2 = 3 mm theo bán kính."}]},{"id":66,"topic":"SX","stem":"Một xưởng cơ khí ở Bình Tân đúc chân bàn bằng gang cho một quán cà phê. Sau khi đúc, người thợ sẽ phay mặt dưới của chân bàn để mặt này tiếp xúc đều với nền. Trước khi phay, người thợ phát hiện một chân bàn đúng kích thước nhưng có vết nứt ở mặt bên. Xưởng yêu cầu bề mặt chân bàn không có vết nứt.","st":[{"t":"Chân bàn có vết nứt vẫn đạt yêu cầu của xưởng vì vết nứt nằm ngoài phần cần phay.","a":false,"why":"Xưởng yêu cầu toàn bộ bề mặt không có vết nứt, nên chân bàn có vết nứt không đạt."},{"t":"Bằng cách quan sát, người thợ có thể xác định vị trí vết nứt trên mặt bên của chân bàn.","a":true,"why":"Kiểm tra ngoại quan (nhìn bằng mắt) phát hiện được vị trí vết nứt trên bề mặt."},{"t":"Nhìn vết nứt từ bên ngoài, người thợ có thể xác định chính xác vết nứt ăn sâu bao nhiêu vào chân bàn.","a":false,"why":"Quan sát bên ngoài không cho biết độ sâu vết nứt; cần phương pháp kiểm tra khác."},{"t":"Chân bàn sau khi đúc là sản phẩm của tổ gia công đúc và là phôi của tổ gia công phay.","a":true,"why":"Sản phẩm của công đoạn trước là phôi của công đoạn sau (tính tương đối)."}]},{"id":67,"topic":"SX","stem":"Một cửa hàng ở Chợ Lớn đặt xưởng cơ khí làm kệ để hàng. Người thợ cắt các thanh thép theo bản vẽ rồi hàn thành khung kệ. Trước khi sơn, người thợ đo chiều dài, chiều rộng của khung và thấy cả hai đều đúng theo bản vẽ. Tuy nhiên, một mối hàn ở góc khung có vết nứt.","st":[{"t":"Người thợ cần sửa mối hàn bị nứt và kiểm tra lại trước khi sơn khung kệ.","a":true,"why":"Mối hàn nứt là khuyết tật, phải sửa và kiểm tra lại trước khi chuyển sang bước sơn."},{"t":"Sơn phủ lên khung kệ là công đoạn làm tăng độ cứng của thép.","a":false,"why":"Sơn phủ là bảo vệ bề mặt (chống gỉ), không làm tăng độ cứng."},{"t":"Kết quả đo chiều dài và chiều rộng của khung cho thấy các mối hàn đã đạt yêu cầu.","a":false,"why":"Đo kích thước không đánh giá được chất lượng mối hàn."},{"t":"Hàn các thanh thép ở góc khung có tác dụng liên kết các thanh với nhau.","a":true,"why":"Hàn tạo liên kết giữa các chi tiết."}]},{"id":68,"topic":"GC","stem":"Một xưởng cơ khí ở Bình Tân nhận làm 20 bạc lót để lắp vào bánh xe đẩy hàng. Mỗi bạc lót có dạng ống trụ, dài 30 mm, đường kính ngoài 20 mm và có lỗ xuyên suốt đường kính 8 mm để luồn trục bánh xe. Trong kho có hai loại phôi cùng vật liệu, đều đủ chiều dài: thanh tròn đặc đường kính 22 mm và ống có đường kính ngoài 22 mm, đường kính lỗ 10 mm. Người thợ cần chọn phôi phù hợp với bản vẽ.","st":[{"t":"Với thanh tròn đặc, người thợ có thể khoan dọc theo trục của phôi để tạo lỗ xuyên suốt.","a":true,"why":"Khoan tạo lỗ dọc trục phôi đặc."},{"t":"Với phôi ống, người thợ có thể dùng mũi khoan đường kính 8 mm để thu nhỏ lỗ từ 10 mm xuống 8 mm.","a":false,"why":"Khoan chỉ tạo lỗ mới hoặc khoét rộng lỗ, không thu nhỏ được lỗ. Lỗ Ø10 đã lớn hơn Ø8 yêu cầu nên phôi ống không dùng được."},{"t":"Trên bạc lót, bề mặt bao quanh lỗ để luồn trục bánh xe là mặt trụ trong.","a":true,"why":"Bề mặt bao quanh lỗ tròn là mặt trụ trong."},{"t":"Nếu chọn thanh tròn đặc, người thợ cần tiện mặt trụ ngoài từ đường kính 22 mm xuống 20 mm và gia công lỗ đường kính 8 mm.","a":true,"why":"Tiện mặt trụ ngoài Ø22 → Ø20 và khoan lỗ Ø8 là đúng yêu cầu bản vẽ."}]},{"id":69,"topic":"GC","stem":"Nhóm học sinh trường Bình Hưng Hòa làm giá móc treo chìa khoá trong lớp học. Khi đọc bản vẽ, hai tâm lỗ cách nhau 40 mm. Sau khi lấy dấu, nhóm học sinh đo được 36 mm và chưa khoan.","st":[{"t":"Nhóm có thể sửa dấu trước khi khoan để đạt khoảng cách yêu cầu.","a":true,"why":"Chưa khoan nên còn kịp lấy dấu lại cho đúng 40 mm."},{"t":"Lấy dấu giúp xác định vị trí cần gia công.","a":true,"why":"Lấy dấu là xác định vị trí, đường nét cần gia công trên phôi."},{"t":"Đổi sang mũi khoan lớn hơn sẽ đưa hai tâm lỗ về đúng vị trí.","a":false,"why":"Đường kính mũi khoan không làm thay đổi khoảng cách giữa hai tâm lỗ."},{"t":"Khoảng cách hai tâm là chiều sâu cần khoan.","a":false,"why":"Khoảng cách hai tâm là kích thước định vị; chiều sâu khoan là kích thước khác."}]},{"id":70,"topic":"VL","stem":"Một khách hàng mang máy bơm nước đến tiệm sửa máy ở Cần Giờ vì nước rò rỉ ở chỗ tiếp giáp giữa nắp và thân bơm. Khi tháo nắp bơm, người thợ thấy vòng đệm cao su cũ đã bị chai. Để chọn vòng đệm thay thế, thợ so sánh hai vòng cùng kích thước, một bằng cao su và một bằng gang. Vòng đệm cần áp sát vào nắp và thân bơm khi siết ốc, rồi trở lại gần như hình dạng ban đầu khi tháo nắp bơm.","st":[{"t":"Vòng đệm có đường kính ngoài đúng theo bản vẽ nhưng mỏng hơn yêu cầu vẫn đạt yêu cầu về kích thước.","a":false,"why":"Độ dày cũng là kích thước; mỏng hơn yêu cầu thì không đạt."},{"t":"Vòng đệm càng cứng thì càng dễ trở lại hình dạng ban đầu khi tháo nắp bơm.","a":false,"why":"Khả năng trở lại hình dạng ban đầu là tính đàn hồi, không phải độ cứng."},{"t":"Trong hai vòng đệm, vòng cao su phù hợp hơn vì có tính đàn hồi.","a":true,"why":"Cao su đàn hồi tốt nên áp sát được và trở lại hình dạng cũ; gang cứng và giòn."},{"t":"Cao su dùng làm vòng đệm thuộc nhóm vật liệu phi kim loại.","a":true,"why":"Cao su là vật liệu phi kim loại."}]},{"id":71,"topic":"VL","stem":"Tại một xưởng đóng ca nô ở TP. HCM, người thợ đặt từng lớp vải dệt từ sợi thuỷ tinh vào khuôn rồi làm cho nhựa thấm đều vào từng lớp. Khi nhựa đóng rắn, người thợ tháo vỏ ca nô ra khỏi khuôn.","st":[{"t":"Trong vật liệu làm vỏ ca nô, sợi thuỷ tinh đóng vai trò là vật liệu nền.","a":false,"why":"Sợi thuỷ tinh là vật liệu cốt (tăng độ bền); nhựa mới là vật liệu nền."},{"t":"Vỏ ca nô làm từ nhựa và sợi thuỷ tinh là một sản phẩm làm bằng vật liệu composite.","a":true,"why":"Composite là vật liệu tổ hợp từ vật liệu cốt (sợi thuỷ tinh) và vật liệu nền (nhựa)."},{"t":"Nếu dùng riêng nhựa để làm một vỏ ca nô cùng hình dạng và chiều dày, có thể lấy kết quả thử độ bền của vỏ cũ để kết luận vỏ mới bền như vỏ cũ.","a":false,"why":"Vỏ chỉ bằng nhựa không có vật liệu cốt nên không thể suy ra độ bền bằng vỏ composite."},{"t":"Khi đóng rắn, nhựa liên kết các sợi thuỷ tinh với nhau.","a":true,"why":"Vật liệu nền có tác dụng liên kết vật liệu cốt lại với nhau."}]},{"id":72,"topic":"VL","stem":"Tại một xưởng bảo trì xe buýt ở TP. HCM, người thợ cần thay chốt bản lề của tủ dụng cụ. Bản vẽ quy định chốt làm bằng thép. Trong kho có hai chốt cùng kích thước, đựng trong hai túi riêng. Nhãn túi A ghi “thép”, nhãn túi B ghi “hợp kim nhôm”. Khi lắp thử, cả hai chốt đều vừa lỗ bản lề.","st":[{"t":"Vì hai chốt có cùng kích thước nên chúng có cùng khối lượng.","a":false,"why":"Thép và hợp kim nhôm có khối lượng riêng khác nhau nên cùng kích thước vẫn khác khối lượng."},{"t":"Việc chốt B lắp vừa lỗ cho thấy chốt này đáp ứng yêu cầu về vật liệu ghi trên bản vẽ.","a":false,"why":"Lắp vừa lỗ chỉ nói về kích thước; vật liệu của chốt B là hợp kim nhôm, không phải thép."},{"t":"Hợp kim nhôm dùng làm chốt B thuộc nhóm kim loại và hợp kim màu.","a":true,"why":"Nhôm và hợp kim nhôm thuộc kim loại và hợp kim màu."},{"t":"Người thợ nên chọn chốt A vì chốt này vừa lỗ bản lề và đúng loại vật liệu ghi trên bản vẽ.","a":true,"why":"Chốt A là thép, đúng vật liệu và đúng kích thước."}]},{"id":73,"topic":"GC","stem":"Trong giờ thực hành đo đường kính trục tại phòng STEM, thầy giáo đưa cho An và Bình hai trục thép đã tiện sẵn. Theo kích thước trên bản vẽ, đường kính mỗi trục phải nằm trong khoảng từ 19,9 mm đến 20,0 mm. An dùng thước cặp đo trục số 1, được 20,2 mm. Bình đo trục số 2, được 19,8 mm. Thầy đo lại và xác nhận cả hai kết quả.","st":[{"t":"Trục số 1 do An đo có thể được tiện bớt để đường kính đạt yêu cầu của bản vẽ.","a":true,"why":"20,2 mm lớn hơn giới hạn nên còn tiện bớt được xuống 19,9–20,0 mm."},{"t":"Khi đo đường kính trục, An và Bình có thể dùng mỏ đo ngoài của thước cặp.","a":true,"why":"Mỏ đo ngoài của thước cặp dùng để đo đường kính ngoài của trục."},{"t":"Tiện thêm mặt trụ ngoài của trục số 2 sẽ làm đường kính tăng từ 19,8 mm lên 19,9 mm.","a":false,"why":"Tiện là bóc bớt vật liệu nên chỉ làm đường kính giảm, không làm tăng."},{"t":"So với giới hạn cho phép gần nhất, đường kính trục số 2 do Bình đo thiếu 0,2 mm.","a":false,"why":"Giới hạn gần nhất là 19,9 mm; 19,9 − 19,8 = 0,1 mm, không phải 0,2 mm."}]},{"id":74,"topic":"SX","stem":"Một xưởng làm bàn inox cho bếp ăn tại TP.HCM tiến hành cắt các đoạn ống sau đó hàn thành khung rồi đến bước kiểm tra. Một khung có hai chân cùng phía ngắn hơn kích thước trên bản vẽ là 5 mm.","st":[{"t":"Hàn thuộc nhóm gia công không phoi.","a":true,"why":"Hàn không tạo phoi; cùng nhóm với đúc, rèn, cán…"},{"t":"Xưởng nên kiểm tra chiều dài ống trước khi hàn các sản phẩm tiếp theo.","a":true,"why":"Kiểm tra từng bước giúp phát hiện sai sót sớm, tránh lặp lại ở các sản phẩm sau."},{"t":"Mài ngắn thêm hai chân đã thiếu kích thước sẽ giúp bàn inox đạt chiều dài bản vẽ.","a":false,"why":"Chân đã ngắn hơn bản vẽ; mài thêm chỉ làm càng ngắn hơn."},{"t":"Cắt phôi sai chiều dài có thể làm khung sai kích thước.","a":true,"why":"Kích thước của phôi ảnh hưởng trực tiếp tới kích thước khung sau khi hàn."}]},{"id":75,"topic":"SX","stem":"Một xưởng gia công cơ khí gần vùng nước mặn ở Cần Giờ nhận chế tạo vỏ tủ thép và chốt thép. Khách yêu cầu sơn vỏ để hạn chế gỉ, nhiệt luyện chốt để đạt độ cứng quy định.","st":[{"t":"Có thể nghiệm thu độ cứng chốt bằng cách so màu sơn trên vỏ.","a":false,"why":"Màu sơn của vỏ không liên quan đến độ cứng của chốt."},{"t":"Nếu lớp sơn bị bong tróc, cần xử lí lớp phủ trước khi giao vỏ cho khách hàng.","a":true,"why":"Lớp phủ bong tróc không còn bảo vệ được thép khỏi gỉ nên phải xử lí lại."},{"t":"Sơn phủ là một biện pháp bảo vệ bề mặt.","a":true,"why":"Sơn phủ cách li kim loại với môi trường, thuộc nhóm bảo vệ bề mặt."},{"t":"Nhiệt luyện chốt nhằm tạo lỗ trên chốt.","a":false,"why":"Nhiệt luyện thay đổi cơ tính (độ cứng, độ bền), không tạo lỗ."}]},{"id":76,"topic":"GC","stem":"Một xưởng tiện ở Thủ Đức nhận làm chốt dài 60 mm. Quy trình yêu cầu tiện bỏ 1 mm ở mỗi đầu. Trong kho còn hai đoạn thép đúng vật liệu, dài 61 mm và 63 mm.","st":[{"t":"Tiện mặt đầu có thể làm giảm chiều dài phôi.","a":true,"why":"Tiện mặt đầu bóc bớt vật liệu ở đầu phôi nên chiều dài giảm."},{"t":"Hai đoạn thép là các phôi có thể đem xét lựa chọn để gia công chốt dài 60 mm.","a":true,"why":"Cả hai đúng vật liệu nên có thể đưa vào xét chọn theo yêu cầu chiều dài."},{"t":"Đoạn 61 mm đáp ứng được yêu cầu chọn phôi khi tiện bỏ 1 mm ở mỗi đầu.","a":false,"why":"Cần ít nhất 60 + 1 + 1 = 62 mm; 61 mm không đủ."},{"t":"Đoạn 63 mm đáp ứng được yêu cầu gia công theo chiều dài của sản phẩm chốt.","a":true,"why":"63 mm lớn hơn 62 mm nên đủ để tiện bỏ 1 mm mỗi đầu mà vẫn đạt 60 mm."}]},{"id":77,"topic":"GC","stem":"Một cơ sở sửa máy ở TP.HCM cần gia công mặt đầu và mặt trụ ngoài của cùng một trục. Người thợ gá thanh thép lên mâm cặp và đánh dấu đoạn trụ phải giảm đường kính.","st":[{"t":"Tiện bớt phần mặt đầu sẽ sửa được lỗi đường kính ngoài nhỏ hơn yêu cầu.","a":false,"why":"Tiện mặt đầu chỉ làm ngắn phôi, không sửa đường kính; và tiện không làm đường kính tăng lên."},{"t":"Để giảm đường kính trên đoạn đã đánh dấu, có thể tiện dọc mặt trụ ngoài.","a":true,"why":"Giảm đường kính ngoài là tiện mặt trụ ngoài, dao chạy dọc theo trục."},{"t":"Khi tiện mặt đầu, chiều dài phôi luôn được giữ nguyên.","a":false,"why":"Tiện mặt đầu bóc bớt vật liệu nên chiều dài phôi giảm."},{"t":"Mâm cặp có nhiệm vụ kẹp phôi.","a":true,"why":"Mâm cặp có các chấu để kẹp giữ phôi trên máy tiện."}]},{"id":78,"topic":"VL","stem":"Trong giờ học thực hành kiểm tra tính chất của vật liệu cơ khí, một nhóm học sinh được giao so sánh hai mẫu vật liệu bằng phép uốn đơn giản. Hai mẫu có cùng kích thước. Mẫu A uốn cong được nhiều hơn trước khi gãy, mẫu B gãy khi mới uốn.","st":[{"t":"Trong phép thử này, mẫu B có biểu hiện giòn hơn mẫu A.","a":true,"why":"Gãy khi biến dạng rất ít là biểu hiện của tính giòn."},{"t":"Từ hai kết quả này có thể xác định chính xác tên gọi vật liệu của từng mẫu.","a":false,"why":"Phép uốn đơn giản chỉ so sánh tính chất, không đủ để biết tên vật liệu."},{"t":"Khả năng biến dạng dẻo trước khi phá huỷ liên quan đến độ dẻo.","a":true,"why":"Độ dẻo là khả năng biến dạng dẻo mà không bị phá huỷ."},{"t":"Có thể dùng kết quả thử nghiệm uốn để kết luận mẫu A dẫn điện tốt hơn.","a":false,"why":"Thử uốn đánh giá cơ tính, không cho biết khả năng dẫn điện."}]},{"id":79,"topic":"GC","stem":"Xưởng gia công đúc tại TP.HCM làm thân ê tô bằng gang. Phiếu kiểm tra ghi một phôi đúng kích thước ngoài nhưng có rỗ khí bên trong, vượt mức chấp nhận của đơn hàng.","st":[{"t":"Gang có thể dùng chế tạo phôi bằng phương pháp đúc.","a":true,"why":"Gang có tính đúc tốt."},{"t":"Nếu chiều rộng ngoài vẫn đạt ở lần đo thứ hai, có thể chuyển phôi này sang lô đạt.","a":false,"why":"Rỗ khí là khuyết tật bên trong vượt mức cho phép; đo kích thước ngoài không loại trừ được."},{"t":"Rỗ khí là tên gọi của lớp vật liệu được bóc ra khi tiện.","a":false,"why":"Rỗ khí là khuyết tật của vật đúc; lớp vật liệu bóc ra khi tiện gọi là phoi."},{"t":"Phôi có rỗ khí vượt mức cho phép cần được tách khỏi lô đạt.","a":true,"why":"Sản phẩm không đạt phải tách riêng khỏi lô đạt."}]},{"id":80,"topic":"GC","stem":"Một nhóm học sinh đã có những nhận định về các hình sau.","figure":"Hình a: một thanh kim loại hình trụ tròn trơn (một đường kính duy nhất). Hình b: một trục bậc gồm ba đoạn trụ cùng trục có đường kính giảm dần (đoạn lớn, đoạn vừa, đoạn nhỏ).","imageUrl":null,"st":[{"t":"Hình dạng của phôi ở hình a giống hình dạng phôi được sử dụng để gia công sản phẩm ở hình b.","a":true,"why":"Trục bậc được tiện từ thanh trụ tròn trơn."},{"t":"Để gia công được một sản phẩm của hình b cần một thanh kim loại ở hình a có khối lượng và kích thước lớn hơn hình b.","a":true,"why":"Gia công cắt gọt bóc bớt vật liệu nên phôi phải lớn hơn chi tiết (đường kính lớn hơn đường kính lớn nhất, chiều dài lớn hơn)."},{"t":"Phương pháp gia công tạo sản phẩm như hình b là phương pháp gia công cắt gọt.","a":true,"why":"Tiện trục bậc là gia công cắt gọt (có phoi)."},{"t":"Cần ít nhất 5 bước trong quy trình công nghệ để gia công được sản phẩm này.","a":false,"why":"SGK không nêu số bước cho trục bậc nên khẳng định “ít nhất 5 bước” không có căn cứ; trục không có lỗ, ren nên không chắc cần đủ 5 bước."}],"uncertain":true,"uncertainNote":"Ý d) là suy luận, không có căn cứ trực tiếp trong SGK.","images":[{"cap":"Hình a","src":"data:image/jpeg;base64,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","w":217},{"cap":"Hình b","src":"data:image/jpeg;base64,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","w":227}]},{"id":81,"topic":"GC","stem":"Quan sát hình thân động cơ.","figure":"Ảnh một thân (khối) động cơ đốt trong bằng kim loại, có nhiều lỗ trụ tròn (xi lanh) ở mặt trên; có mũi tên chỉ vào một lỗ ghi chú “Xi lanh”.","imageUrl":null,"st":[{"t":"Vật thể chế tạo thân động cơ là vật liệu kim loại.","a":true,"why":"Thân động cơ làm bằng kim loại (gang hoặc hợp kim nhôm)."},{"t":"Thân động cơ được gia công chế tạo bằng phương pháp hàn.","a":false,"why":"Thân động cơ có hình dạng phức tạp, rỗng bên trong nên phôi được chế tạo bằng đúc, không phải hàn."},{"t":"Phôi thân động cơ được chế tạo theo quy trình sau: Chọn phôi → Nung nóng phôi → Cho vào khuôn → Tác dụng ngoại lực → Tách khuôn và cho ra sản phẩm.","a":false,"why":"Đây là quy trình rèn/dập khuôn. Phôi thân động cơ được đúc: nấu chảy kim loại, rót vào khuôn, để đông đặc, tháo khuôn."},{"t":"Sau khi tạo phôi, thợ cơ khí gia công cắt gọt bề mặt lắp xi lanh vào thân động cơ để đạt kích thước theo yêu cầu bản vẽ.","a":true,"why":"Sau khi tạo phôi cần gia công cắt gọt các bề mặt lắp ghép để đạt kích thước chính xác."}],"images":[{"cap":"Hình thân động cơ","src":"data:image/jpeg;base64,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","w":253}]},{"id":82,"topic":"VL","stem":"Gang là hợp kim của sắt và carbon với hàm lượng carbon lớn hơn 2,14%. Gang được sử dụng để đúc các chi tiết có hình dạng phức tạp, chịu tải trọng tĩnh và ít chịu va đập, các chi tiết chịu mài mòn và ma sát như hình dưới.","figure":"Ba ảnh chi tiết làm bằng gang: vỏ hộp giảm tốc, puly (bánh đai) có rãnh, và vỏ động cơ điện.","imageUrl":null,"st":[{"t":"Gang cứng và giòn, có nhiệt độ nóng chảy thấp, dễ đúc.","a":true,"why":"Gang cứng, giòn, nóng chảy ở nhiệt độ thấp hơn thép và có tính đúc tốt."},{"t":"Gang có 4 loại: gang xám, gang trắng, gang dẻo và gang đỏ.","a":false,"why":"Bốn loại gang thường gặp là gang xám, gang trắng, gang dẻo và gang cầu; không có “gang đỏ”."},{"t":"Gang xám có độ cứng thấp, dễ gia công cơ, dễ đúc, chịu nén tốt nên thường được dùng để đúc bệ máy.","a":true,"why":"Gang xám dễ đúc, dễ cắt gọt, chịu nén tốt nên dùng làm bệ máy, vỏ máy."},{"t":"Gang dẻo rất cứng và giòn, khó cắt gọt, thường dùng để luyện thép.","a":false,"why":"Mô tả rất cứng, giòn, khó cắt gọt, dùng luyện thép là của gang trắng, không phải gang dẻo."}],"uncertain":true,"uncertainNote":"SGK Công nghệ 11 chỉ nói gang giòn, tính đúc tốt (C từ 2,14% đến 4,3%). Phần phân loại các loại gang không có trong SGK nên đáp án dựa vào kiến thức vật liệu chung.","images":[{"cap":"Vỏ hộp giảm tốc, puly và vỏ động cơ điện","src":"data:image/jpeg;base64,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","w":571}]},{"id":83,"topic":"GC","stem":"Anh Khang có trang bị một số máy gia công cơ khí. Khách hàng đem đến một bản vẽ như hình, yêu cầu anh Khang thực hiện bằng vật liệu thép.","figure":"Bản vẽ trục đo (3D) của một khối thép hình chữ L: dài 56 mm, rộng 30 mm; phần cao 28 mm, phần bậc thấp cao 15 mm. Trên đỉnh phần cao có một rãnh chữ U (rãnh hở) rộng 15 mm. Trên mặt bậc thấp có một lỗ tròn Ø14. Không có mặt tròn xoay nào.","imageUrl":null,"st":[{"t":"Khang phải có máy khoan, máy tiện, máy phay để hoàn thành sản phẩm.","a":false,"why":"Chi tiết không có mặt tròn xoay nên không cần máy tiện; chỉ cần máy phay (tạo hình, phay rãnh) và máy khoan (lỗ)."},{"t":"Sau khi nghiên cứu bản vẽ, Khang chuẩn bị mũi khoan, lắp mũi khoan vào máy và hoàn thành sản phẩm.","a":false,"why":"Chỉ khoan thì mới có lỗ; còn phải phay rãnh (và tạo bậc) nên chưa hoàn thành."},{"t":"Khang dùng máy khoan để tạo lỗ tròn và dùng máy phay để phay rãnh là hoàn thành sản phẩm.","a":true,"why":"Lỗ tròn gia công bằng khoan, rãnh gia công bằng phay."},{"t":"Khách hàng yêu cầu sửa bản vẽ Ø18; Khang phải dùng máy khoan để tạo lỗ tròn Ø18.","a":true,"why":"Lỗ tròn Ø18 vẫn gia công bằng khoan (dùng mũi khoan Ø18)."}],"uncertain":true,"uncertainNote":"Ý c) hiểu “phay rãnh” là phần phay chung của chi tiết (kể cả bậc). Có thể hỏi lại thầy/cô.","images":[{"cap":"Bản vẽ chi tiết","src":"data:image/jpeg;base64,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","w":209}]},{"id":84,"topic":"GC","stem":"Khoan là phương pháp gia công cắt gọt được sử dụng để gia công lỗ trên các sản phẩm. Sau đây là một số nhận định của học sinh về phương pháp khoan.","figure":"Ảnh một máy khoan cần (khoan cần) màu xanh lá: có đế máy, cột đứng, cần ngang mang đầu khoan, và bàn máy.","imageUrl":null,"st":[{"t":"Phương pháp khoan chỉ thực hiện được trên máy khoan.","a":false,"why":"Khoan còn thực hiện được trên máy tiện, máy phay… không chỉ trên máy khoan."},{"t":"Quá trình bóc tách vật liệu của phương pháp khoan thường được thực hiện nhờ sự phối hợp giữa chuyển động quay tròn với chuyển động tịnh tiến.","a":true,"why":"Mũi khoan vừa quay tròn vừa tiến dọc trục."},{"t":"Các lỗ khoan có chất lượng bề mặt gia công thấp nên phương pháp khoan thường sử dụng để gia công các sản phẩm có yêu cầu kĩ thuật không cao hoặc gia công phá.","a":true,"why":"Khoan cho độ chính xác và độ nhẵn thấp; muốn chính xác hơn phải khoét, doa."},{"t":"Phương pháp khoan có ba khả năng tạo hình là khoan lỗ thông suốt, không thông suốt và khoan rãnh.","a":false,"why":"Khoan tạo lỗ (lỗ thông suốt, lỗ không thông suốt); không khoan rãnh. Rãnh được gia công bằng phay."}],"images":[{"cap":"Máy khoan cần","src":"data:image/jpeg;base64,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","w":224}]},{"id":85,"topic":"GC","stem":"Một cơ sở làm xe đẩy ở Bình Tân cần chế tạo chốt cho tay kéo tháo lắp được. Để người dùng dễ đưa chốt vào lỗ, bản vẽ yêu cầu đầu chốt có dạng côn. Đoạn côn dài 8 mm theo phương trục, đường kính giảm từ 20 mm ở đầu lớn xuống 8 mm ở đầu nhỏ. Khi tiện lượt cuối từ đầu lớn đến đầu nhỏ, phôi quay 400 vòng/phút. Trong mỗi vòng quay của phôi, dao đồng thời tiến 0,20 mm dọc theo trục và 0,15 mm về phía trục. Xác định mỗi nhận định sau là đúng hay sai.","st":[{"t":"Sự phối hợp giữa tiến dao dọc và tiến dao ngang tạo ra chuyển động tiến dao chéo.","a":true,"why":"Sự kết hợp đồng thời tiến dao dọc và tiến dao ngang tạo ra chuyển động tiến dao chéo."},{"t":"Trong một vòng quay của phôi, dao đi được 0,35 mm theo phương chéo.","a":false,"why":"S_chéo = √(S_ngang² + S_dọc²) = √(0,15² + 0,20²) = 0,25 mm. Con số 0,35 mm là cộng thẳng hai lượng tiến (sai)."},{"t":"Để tiện hết chiều dài 8 mm của đoạn côn, mỗi lượt dao cần 6 giây ở chế độ đã cho.","a":true,"why":"Số vòng = 8 : 0,20 = 40 vòng; thời gian = 40 : 400 = 0,1 phút = 6 giây."},{"t":"Nếu giữ mức tiến dọc 0,20 mm/vòng và giảm mức tiến ngang còn 0,10 mm/vòng thì đường kính đầu nhỏ sẽ là 10 mm.","a":false,"why":"Vẫn 40 vòng; bán kính giảm 40 × 0,10 = 4 mm, tức đường kính giảm 8 mm, nên đầu nhỏ là 20 − 8 = 12 mm."}]},{"id":86,"topic":"GC","stem":"Một xưởng cơ khí ở TP.HCM làm tấm đế để lắp động cơ cho băng tải nhỏ. Tấm thép ban đầu dày 12 mm. Theo bản vẽ, xưởng cần phay một mặt để tấm còn dày 10 mm, sau đó khoan hai lỗ bắt bu lông. Chỉ tính thời gian chạy dao của các lượt phay và khoan. Bỏ qua thời gian gá đặt, chạy về và chuyển vị trí giữa hai lỗ. Xác định mỗi nhận định sau là đúng hay sai. (Lưu ý: trong đề gốc câu này bị đánh số trùng là “Câu 83”.)","table":[["Công việc","Số liệu gia công"],["Phay mặt tấm đế","Chiều sâu cắt mỗi lượt là 1 mm. Mỗi lượt phay hết mặt cần gia công, bàn máy đi 90 mm theo phương dọc với lượng chạy dao 0,18 m/phút."],["Khoan hai lỗ","Mũi khoan quay 600 vòng/phút, lượng chạy dao 0,10 mm/vòng. Để khoan suốt mỗi lỗ, mũi khoan cần tiến 12 mm, đã tính cả phần mũi khoan đi ra khỏi mặt dưới của tấm."]],"st":[{"t":"Khi khoan, lượng chạy dao 0,10 mm/vòng cho biết mũi khoan tiến được 0,10 mm sau mỗi vòng quay.","a":true,"why":"Lượng chạy dao (mm/vòng) là quãng đường dụng cụ tiến được sau mỗi vòng quay."},{"t":"Với chiều sâu cắt đã chọn, sau một lượt phay, tấm đế đạt chiều dày 10 mm.","a":false,"why":"Cần bóc 12 − 10 = 2 mm, chiều sâu cắt 1 mm/lượt nên cần 2 lượt; sau một lượt tấm còn 11 mm."},{"t":"Với chế độ khoan đã cho, thời gian chạy dao để khoan xong cả hai lỗ là 12 giây.","a":false,"why":"Tốc độ tiến = 600 × 0,10 = 60 mm/phút. Mỗi lỗ: 12 : 60 = 0,2 phút = 12 giây; hai lỗ = 24 giây."},{"t":"Nếu xưởng dành 1 phút 30 giây cho các lượt chạy dao thì sau khi phay và khoan xong một tấm đế, vẫn còn 6 giây.","a":true,"why":"Phay: 2 lượt × 90 mm ÷ 180 mm/phút = 60 giây. Khoan: 24 giây. Tổng 84 giây; 90 − 84 = 6 giây."}]}]};
+
+/* ============ Hằng số & dữ liệu ============ */
+var TOPICS = {
+  KQ:'Khái quát về cơ khí chế tạo',
+  VL:'Vật liệu cơ khí',
+  GC:'Các phương pháp gia công cơ khí',
+  SX:'Sản xuất cơ khí (quy trình, lắp ráp, bảo vệ bề mặt, đóng gói)'
+};
+var TOPIC_ORDER = ['KQ','VL','GC','SX'];
+var LET = ['A','B','C','D'];
+var SLET = ['a','b','c','d'];
+var TFPTS = [0,0.1,0.25,0.5,1];
+var Q = {};
+DATA.mcq.forEach(function(q){ q.type='mcq'; Q[q.id]=q; });
+DATA.tf.forEach(function(q){ q.type='tf'; Q[q.id]=q; });
+var MCQ_IDS = DATA.mcq.map(function(q){return q.id;});
+var TF_IDS = DATA.tf.map(function(q){return q.id;});
+var ALL_IDS = MCQ_IDS.concat(TF_IDS);
+
+var KNOW = [
+ {t:'I. Khái quát về cơ khí chế tạo', b:[
+  ['p','Cơ khí chế tạo là ngành nghề chế tạo ra các loại máy móc, thiết bị, đồ dùng,… phục vụ cho sản xuất và đời sống. Sản phẩm có thể là: các công trình như nhà xưởng, giàn khoan dầu khí,…; các loại máy móc, thiết bị; các loại phương tiện giao thông; các đồ dùng trong gia đình.'],
+  ['h','Vai trò'],
+  ['ul',['Sản phẩm của cơ khí chế tạo góp phần nâng cao chất lượng đời sống con người.','Là một trong những ngành công nghiệp quan trọng của nền sản xuất, cung cấp thiết bị, máy móc,… cho các ngành nghề khác.']],
+  ['h','Đặc điểm'],
+  ['ul',['Căn cứ vào bản vẽ kĩ thuật để chế tạo sản phẩm.','Thiết bị sản xuất chủ yếu là máy công cụ.','Vật liệu chế tạo chủ yếu là vật liệu kim loại.','Thực hiện đúng quy trình và kiểm soát kĩ thuật chặt chẽ.']],
+  ['h','Một số ngành nghề trong lĩnh vực cơ khí chế tạo'],
+  ['ul',['Thiết kế sản phẩm cơ khí: nghiên cứu, ứng dụng kiến thức toán học, khoa học và kĩ thuật để đảm bảo yêu cầu kinh tế, kĩ thuật đặt ra.','Gia công cơ khí: chế tạo sản phẩm bằng nhiều phương pháp như đúc, rèn, hàn, khoan, doa, tiện, phay,…','Lắp ráp sản phẩm cơ khí: giai đoạn cuối cùng của sản xuất, tổ hợp các chi tiết thành sản phẩm hoàn chỉnh.','Bảo dưỡng, sửa chữa thiết bị cơ khí: chăm sóc, kiểm tra, chẩn đoán trạng thái kĩ thuật, theo dõi thường xuyên, ngăn ngừa hỏng hóc, sửa chữa các sai hỏng nhằm đảm bảo thiết bị hoạt động ổn định, an toàn và kéo dài tuổi thọ.']]
+ ]},
+ {t:'II. Vật liệu cơ khí', b:[
+  ['p','Vật liệu cơ khí là vật liệu được sử dụng trong sản xuất cơ khí để tạo ra các sản phẩm đa dạng (máy móc, thiết bị, công trình, ô tô, xe máy, cầu thép, khung dầm, dao, kéo,…).'],
+  ['p','Phổ biến: gang, thép, hợp kim đồng, hợp kim nhôm, cao su, nhựa,… Ngày nay có thêm vật liệu mới như composite, nano,… với tính năng vượt trội: siêu bền, siêu nhẹ, siêu cứng.'],
+  ['h','Phân loại: kim loại và hợp kim · phi kim loại · vật liệu mới'],
+  ['h','1. Vật liệu kim loại và hợp kim'],
+  ['ul',['Sắt (Fe) và hợp kim của nó (thép, gang) gọi là sắt và hợp kim của sắt: gang; thép carbon; thép hợp kim.','Nhôm (Al), đồng (Cu), nickel (Ni), kẽm (Zn), chromium (Cr),… và hợp kim của chúng gọi là kim loại và hợp kim màu: nhôm và hợp kim nhôm; đồng và hợp kim đồng; nickel và hợp kim nickel;…']],
+  ['h','2. Vật liệu phi kim loại'],
+  ['ul',['Có độ bền cao, được chế tạo để thay thế kim loại trong các chi tiết máy, giảm tải trọng của máy.','Phân loại dựa vào cấu tạo, tính chất: nhựa nhiệt dẻo, nhựa nhiệt rắn, cao su.']],
+  ['h','3. Vật liệu mới'],
+  ['ul',['Là những loại vật liệu không nằm trong danh mục vật liệu truyền thống sẵn có đang được sử dụng để sản xuất.','Thường có tính chất vượt trội hơn so với vật liệu truyền thống.']]
+ ]},
+ {t:'III. Các phương pháp gia công cơ khí', b:[
+  ['p','Phương pháp gia công cơ khí là cách thức con người sử dụng sức lao động, máy móc tác động vào vật liệu cơ khí làm thay đổi hình dạng, kích thước, trạng thái hoặc tính chất của vật liệu để tạo ra các sản phẩm cơ khí.'],
+  ['ul',['Dựa vào sự hình thành phoi: gia công có phoi (gia công cắt gọt) và gia công không phoi.','Dựa vào lịch sử phát triển của công nghệ: gia công truyền thống và gia công hiện đại.']]
+ ]},
+ {t:'IV. Sản xuất cơ khí', b:[
+  ['p','Quá trình sản xuất cơ khí là quá trình tác động vào vật liệu thông qua các công cụ để tạo ra sản phẩm đáp ứng nhu cầu của sản xuất và đời sống.'],
+  ['p','Quá trình sản xuất cơ khí gồm nhiều bước, mỗi bước tương ứng với nhiều công đoạn ở các phân xưởng chức năng khác nhau.']
+ ]},
+ {t:'Lưu ý hay gặp (rút ra từ các câu ôn)', b:[
+  ['ul',['Phoi là phần kim loại bị tách ra khi cắt gọt; phôi (có dấu mũ) là vật liệu ban đầu đưa vào gia công. Sản phẩm của công đoạn trước là phôi của công đoạn sau.','Gia công có phoi (cắt gọt): tiện, phay, khoan. Gia công không phoi: đúc, rèn, hàn, cán.','Tiện: phôi quay tròn, dao tịnh tiến. Khoan và phay: dụng cụ cắt (mũi khoan, dao phay) quay tròn.','Tiện chỉ bóc bớt vật liệu: làm đường kính hoặc chiều dài giảm, không làm tăng. Trục nhỏ hơn giới hạn dưới của bản vẽ là không đạt, cần đánh dấu và tách riêng.','Chọn phôi: đường kính phôi tối thiểu = đường kính chi tiết + 2 × lượng bóc theo bán kính; chiều dài phôi tối thiểu = chiều dài chi tiết + phần bỏ ở hai đầu.','Kích thước ghi trên bản vẽ là kích thước thực của chi tiết, không phụ thuộc tỉ lệ vẽ.','Khoan chỉ tạo hoặc khoét rộng lỗ, không thu nhỏ được lỗ; rãnh được gia công bằng phay.','Cao su có tính đàn hồi; thép cứng hơn đồng; đồng dẫn điện tốt; gãy khi biến dạng rất ít là biểu hiện của tính giòn.','Composite: vật liệu nền (nhựa) liên kết vật liệu cốt (sợi thuỷ tinh, tăng độ bền).','Sơn phủ là biện pháp bảo vệ bề mặt (cách li kim loại với môi trường); nhiệt luyện làm thay đổi cơ tính.']]
+ ]}
+];
+
+/* ============ Tiện ích ============ */
+function h(tag, a){
+  var e = document.createElement(tag), i, k;
+  if (a) for (k in a){
+    var v = a[k];
+    if (v === null || v === undefined || v === false) continue;
+    if (k === 'class') e.className = v;
+    else if (k === 'text') e.textContent = v;
+    else if (k.slice(0,2) === 'on') e.addEventListener(k.slice(2), v);
+    else e.setAttribute(k, v === true ? '' : v);
+  }
+  for (i = 2; i < arguments.length; i++) add(e, arguments[i]);
+  return e;
+}
+function add(e, c){
+  if (c === null || c === undefined || c === false) return;
+  if (Array.isArray(c)) { c.forEach(function(x){ add(e, x); }); return; }
+  e.appendChild(c.nodeType ? c : document.createTextNode(String(c)));
+}
+function shuffle(a){
+  for (var i = a.length - 1; i > 0; i--){ var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; }
+  return a;
+}
+function fmt(n, d){
+  d = d === undefined ? 2 : d;
+  var p = Math.pow(10, d), t = (Math.round(n * p) / p).toFixed(d);
+  if (t.indexOf('.') >= 0) t = t.replace(/0+$/, '').replace(/\.$/, '');
+  return t.replace('.', ',');
+}
+function mmss(sec){
+  sec = Math.max(0, Math.round(sec));
+  var m = Math.floor(sec / 60), s = sec % 60;
+  return (m < 10 ? '0' : '') + m + ':' + (s < 10 ? '0' : '') + s;
+}
+function pct(a, b){ return b ? Math.round(a * 100 / b) : 0; }
+
+/* ============ Lưu trữ (an toàn) ============ */
+var KEY = 'ktck1_cn11_v1';
+var memCopy = null;
+function defaults(){
+  return {
+    v: 1,
+    settings: { instant: true, shuffleOpts: false, shuffleQs: false,
+      ex: { size: 30, scope: 'mix', timer: true, shuffleOpts: true, instant: false } },
+    hist: {}, marks: [], log: [], cur: null
+  };
+}
+function loadStore(){
+  var raw = null, d = defaults();
+  try { raw = window.localStorage.getItem(KEY); } catch (e) { raw = null; }
+  if (!raw) raw = memCopy;
+  if (raw){
+    try {
+      var o = JSON.parse(raw);
+      if (o && typeof o === 'object'){
+        d.hist = o.hist || {}; d.marks = Array.isArray(o.marks) ? o.marks : []; d.log = Array.isArray(o.log) ? o.log : [];
+        d.cur = o.cur || null;
+        if (o.settings){
+          for (var k in o.settings) if (k !== 'ex') d.settings[k] = o.settings[k];
+          if (o.settings.ex) for (var j in o.settings.ex) d.settings.ex[j] = o.settings.ex[j];
+        }
+      }
+    } catch (e2) {}
+  }
+  return d;
+}
+var store = loadStore();
+function save(){
+  var s;
+  try { s = JSON.stringify(store); } catch (e) { return; }
+  memCopy = s;
+  try { window.localStorage.setItem(KEY, s); } catch (e2) {}
+}
+
+/* ============ Trạng thái ============ */
+var view = 'home';
+var S = null;          // phiên đang làm / đang xem
+var lastResult = null; // tóm tắt phiên vừa nộp
+var kbRow = 0;
+var navOpen = false;
+var timerId = null;
+var el = {};           // các phần tử của màn hình quiz
+
+/* ============ Chấm điểm ============ */
+function evalQ(q, a){
+  if (q.type === 'mcq'){
+    var ok = a === q.ans;
+    return { full: ok, n: ok ? 1 : 0, pts: ok ? 0.25 : 0, max: 0.25, answered: !!a };
+  }
+  var arr = a || [null,null,null,null], n = 0;
+  q.st.forEach(function(x, i){ if (arr[i] === x.a) n++; });
+  return { full: n === 4, n: n, pts: TFPTS[n], max: 1, answered: arr.some(function(v){ return v !== null; }) };
+}
+function isGraded(s, id){ return !!(s.submitted || s.graded[id]); }
+function record(s, id){
+  if (s.rec[id]) return;
+  var e = evalQ(Q[id], s.ans[id]);
+  if (!e.answered) return;
+  s.rec[id] = 1;
+  var r = store.hist[id] || (store.hist[id] = { r: 0, w: 0, last: '' });
+  if (e.full){ r.r++; r.last = 'r'; } else { r.w++; r.last = 'w'; }
+}
+function summary(s){
+  var o = { pts: 0, max: 0, mN: 0, mOk: 0, tN: 0, tFull: 0, tItems: 0, tItemsOk: 0, byTopic: {}, wrong: [], answered: 0 };
+  TOPIC_ORDER.forEach(function(t){ o.byTopic[t] = { n: 0, ok: 0 }; });
+  s.ids.forEach(function(id){
+    var q = Q[id], e = evalQ(q, s.ans[id]);
+    o.pts += e.pts; o.max += e.max;
+    if (e.answered) o.answered++;
+    o.byTopic[q.topic].n++;
+    if (e.full) o.byTopic[q.topic].ok++; else o.wrong.push(id);
+    if (q.type === 'mcq'){ o.mN++; if (e.full) o.mOk++; }
+    else { o.tN++; o.tItems += 4; o.tItemsOk += e.n; if (e.full) o.tFull++; }
+  });
+  o.score10 = o.max ? o.pts / o.max * 10 : 0;
+  return o;
+}
+
+/* ============ Phiên làm bài ============ */
+function newSession(c){
+  var ids = c.shuffleQs ? shuffle(c.ids.slice()) : c.ids.slice();
+  var s = { sid: Date.now(), title: c.title, mode: c.mode, ids: ids, instant: !!c.instant,
+    shuffleOpts: !!c.shuffleOpts, ans: {}, graded: {}, rec: {}, optOrder: {}, idx: 0,
+    start: Date.now(), deadline: c.minutes ? Date.now() + c.minutes * 60000 : null,
+    submitted: false, end: null, cfg: c.cfg || null };
+  ids.forEach(function(id){
+    if (Q[id].type === 'mcq') s.optOrder[id] = c.shuffleOpts ? shuffle(LET.slice()) : LET.slice();
+  });
+  return s;
+}
+function begin(s){
+  S = s; store.cur = s; save();
+  view = 'quiz'; navOpen = false; kbRow = 0;
+  render();
+}
+function persist(){ if (S && !S.submitted){ store.cur = S; } save(); }
+
+function startPractice(title, ids){
+  if (!ids.length){ info('Chưa có câu nào', 'Danh sách này đang trống. Hãy làm vài câu trước nhé.'); return; }
+  var st = store.settings;
+  begin(newSession({ title: title, ids: ids, mode: 'practice', instant: st.instant, shuffleOpts: st.shuffleOpts, shuffleQs: st.shuffleQs }));
+}
+function examPlan(scope, size){
+  var m, t;
+  if (scope === 'mcq'){ m = Math.min(size, 61); t = 0; }
+  else if (scope === 'tf'){ m = 0; t = Math.min(size, 25); }
+  else if (size >= 86){ m = 61; t = 25; }
+  else { t = Math.max(1, Math.min(25, Math.round(size * 25 / 86))); m = Math.min(61, size - t); }
+  return { m: m, t: t, n: m + t };
+}
+function startExam(){
+  var ex = store.settings.ex, p = examPlan(ex.scope, ex.size);
+  var ids = shuffle(MCQ_IDS.slice()).slice(0, p.m).concat(shuffle(TF_IDS.slice()).slice(0, p.t));
+  begin(newSession({ title: 'Thi thử – ' + p.n + ' câu', ids: ids, mode: 'exam', instant: ex.instant,
+    shuffleOpts: ex.shuffleOpts, shuffleQs: false, minutes: ex.timer ? p.n : 0, cfg: { scope: ex.scope, size: ex.size } }));
+}
+
+function gradeOne(id){
+  if (!S || S.submitted || S.graded[id]) return;
+  S.graded[id] = true; record(S, id); persist();
+}
+function choose(id, letter){
+  var s = S; if (!s || s.submitted) return;
+  if (s.instant && s.graded[id]) return;
+  s.ans[id] = letter;
+  if (s.instant) gradeOne(id);
+  persist(); drawCard(); drawNav(); drawProg();
+}
+function setTF(id, i, val){
+  var s = S; if (!s || s.submitted) return;
+  if (s.instant && s.graded[id]) return;
+  var a = s.ans[id] || (s.ans[id] = [null,null,null,null]);
+  a[i] = val; persist(); drawCard(); drawNav(); drawProg();
+}
+function submit(auto){
+  var s = S; if (!s || s.submitted) return;
+  s.ids.forEach(function(id){ s.graded[id] = true; record(s, id); });
+  s.submitted = true; s.end = Date.now();
+  var sm = summary(s);
+  store.log.unshift({ t: s.end, mode: s.mode, title: s.title, n: s.ids.length, score10: sm.score10, pts: sm.pts, max: sm.max,
+    secs: Math.round((s.end - s.start) / 1000), ok: s.ids.length - sm.wrong.length });
+  if (store.log.length > 40) store.log.length = 40;
+  store.cur = null; save();
+  lastResult = sm; view = 'result'; stopTimer(); render();
+  if (auto) info('Hết giờ!', 'Bài thi đã được nộp tự động. Hãy xem kết quả và lời giải bên dưới.');
+}
+function answeredCount(s){
+  var n = 0;
+  s.ids.forEach(function(id){ var q = Q[id], a = s.ans[id];
+    if (q.type === 'mcq' ? !!a : (a && a.every(function(v){ return v !== null; }))) n++; });
+  return n;
+}
+function askFinish(){
+  var s = S, left = s.ids.length - answeredCount(s);
+  confirmBox(s.instant ? 'Kết thúc và xem kết quả?' : 'Nộp bài?',
+    left ? 'Bạn còn ' + left + ' câu chưa làm xong. Câu chưa làm sẽ tính là sai.' : 'Bạn đã làm xong tất cả các câu.',
+    s.instant ? 'Kết thúc' : 'Nộp bài', function(){ submit(false); }, 'Làm tiếp');
+}
+
+/* ============ Đồng hồ ============ */
+function stopTimer(){ if (timerId){ clearInterval(timerId); timerId = null; } }
+function startTimer(){
+  stopTimer();
+  if (!S || S.submitted || !S.deadline) return;
+  tick(); timerId = setInterval(tick, 500);
+}
+function tick(){
+  if (!S || S.submitted || !S.deadline || view !== 'quiz'){ return; }
+  var left = Math.round((S.deadline - Date.now()) / 1000);
+  if (left <= 0){ submit(true); return; }
+  if (el.timer){ el.timer.textContent = '⏱ ' + mmss(left); el.timer.className = 'timer' + (left <= 60 ? ' low' : ''); }
+}
+
+/* ============ Modal tự dựng ============ */
+var modalOpen = null;
+function openModal(title, body, actions){
+  closeModal(true);
+  var last = document.activeElement;
+  var btns = actions.map(function(a){
+    return h('button', { class: 'btn ' + (a.kind || ''), type: 'button', onclick: function(){ closeModal(); if (a.run) a.run(); } }, a.label);
+  });
+  var dlg = h('div', { class: 'dlg', role: 'dialog', 'aria-modal': 'true', 'aria-labelledby': 'mdl-t' },
+    h('h3', { id: 'mdl-t', text: title }), h('p', { text: body }), h('div', { class: 'acts' }, btns));
+  var ov = h('div', { class: 'ov' }, dlg);
+  ov.addEventListener('mousedown', function(e){ if (e.target === ov) closeModal(); });
+  document.getElementById('modal-root').appendChild(ov);
+  modalOpen = { ov: ov, last: last };
+  var f = dlg.querySelector('.btn.primary, .btn.danger') || dlg.querySelector('button');
+  if (f) f.focus();
+}
+function closeModal(silent){
+  if (!modalOpen) return;
+  var m = modalOpen; modalOpen = null;
+  if (m.ov.parentNode) m.ov.parentNode.removeChild(m.ov);
+  if (!silent && m.last && m.last.focus && document.body.contains(m.last)) { try { m.last.focus(); } catch (e) {} }
+}
+function info(t, b){ openModal(t, b, [{ label: 'Đã hiểu', kind: 'primary' }]); }
+function confirmBox(t, b, yes, run, no, kind){
+  openModal(t, b, [{ label: no || 'Huỷ', kind: 'ghost' }, { label: yes, kind: kind || 'primary', run: run }]);
+}
+
+/* ============ Dựng màn hình ============ */
+function render(keep){
+  var y = keep ? window.scrollY : 0;
+  var app = document.getElementById('app');
+  stopTimer();
+  app.textContent = '';
+  el = {};
+  if (view === 'home') app.appendChild(viewHome());
+  else if (view === 'quiz') app.appendChild(viewQuiz());
+  else if (view === 'result') app.appendChild(viewResult());
+  else if (view === 'stats') app.appendChild(viewStats());
+  else if (view === 'know') app.appendChild(viewKnow());
+  window.scrollTo(0, y);
+  if (view === 'quiz') startTimer();
+}
+function go(v){ view = v; render(); }
+
+function header(){
+  return h('div', null,
+    h('h1', { text: 'Ôn tập KTCK1 – Công nghệ 11 (Cơ khí chế tạo)' }),
+    h('p', { class: 'sub', text: 'Nội dung dựa trên hướng dẫn ôn tập của lớp và SGK Công nghệ 11 – Công nghệ cơ khí.' }));
+}
+function toggle(label, hint, on, fn){
+  var b = h('button', { class: 'sw', type: 'button', role: 'switch', 'aria-checked': on ? 'true' : 'false', 'aria-label': label,
+    onclick: function(){ var v = b.getAttribute('aria-checked') !== 'true'; b.setAttribute('aria-checked', v ? 'true' : 'false'); fn(v); save(); } });
+  return h('div', { class: 'swrow' }, h('span', null, label, hint ? h('small', { text: hint }) : null), b);
+}
+function chipGroup(items, current, fn, label){
+  var wrap = h('div', { class: 'chips', role: 'group', 'aria-label': label });
+  items.forEach(function(it){
+    var b = h('button', { class: 'chip', type: 'button', 'aria-pressed': String(it.v) === String(current) ? 'true' : 'false',
+      onclick: function(){ fn(it.v); } }, it.l);
+    wrap.appendChild(b);
+  });
+  return wrap;
+}
+function groupStat(ids){
+  var done = 0, r = 0, w = 0;
+  ids.forEach(function(id){ var x = store.hist[id]; if (x){ done++; r += x.r; w += x.w; } });
+  return { done: done, r: r, w: w };
+}
+function wrongIds(){ return ALL_IDS.filter(function(id){ var x = store.hist[id]; return x && x.last === 'w'; }); }
+function markedIds(){ return ALL_IDS.filter(function(id){ return store.marks.indexOf(id) >= 0; }); }
+
+function viewHome(){
+  var root = h('div', { class: 'wrap' }), st = store.settings, ex = st.ex;
+  root.appendChild(header());
+
+  if (store.cur && !store.cur.submitted){
+    var c = store.cur, got = answeredCount(c);
+    root.appendChild(h('div', { class: 'notice' },
+      h('b', { text: 'Bài đang làm dở: ' + c.title }),
+      h('div', { class: 'hint', text: 'Đã làm ' + got + '/' + c.ids.length + ' câu.' }),
+      h('div', { class: 'row', style: 'margin-top:10px' },
+        h('button', { class: 'btn primary', type: 'button', onclick: function(){
+          S = c; if (S.deadline && Date.now() >= S.deadline){ submit(true); return; } view = 'quiz'; navOpen = false; render(); } }, 'Tiếp tục'),
+        h('button', { class: 'btn', type: 'button', onclick: function(){
+          confirmBox('Bỏ bài đang làm?', 'Các câu trả lời của bài này sẽ không được lưu.', 'Bỏ bài', function(){ store.cur = null; save(); render(); }, 'Giữ lại', 'danger'); } }, 'Bỏ bài'))));
+  }
+
+  var all = groupStat(ALL_IDS), tot = all.r + all.w;
+  root.appendChild(h('div', { class: 'card', style: 'margin-top:14px' },
+    h('div', { class: 'row between' }, h('b', { text: 'Tiến độ ôn tập' }), h('span', { class: 'hint', style: 'margin:0', text: all.done + '/' + ALL_IDS.length + ' câu đã làm' })),
+    h('div', { class: 'bar-prog', style: 'margin-top:8px', role: 'progressbar', 'aria-valuemin': '0', 'aria-valuemax': String(ALL_IDS.length), 'aria-valuenow': String(all.done), 'aria-label': 'Tiến độ ôn tập' },
+      h('i', { style: 'width:' + pct(all.done, ALL_IDS.length) + '%' })),
+    h('div', { class: 'kpis' },
+      h('div', { class: 'kpi' }, h('b', { text: store.log.length }), h('small', { text: 'lần làm bài' })),
+      h('div', { class: 'kpi' }, h('b', { text: tot ? pct(all.r, tot) + '%' : '–' }), h('small', { text: 'tỉ lệ đúng' })),
+      h('div', { class: 'kpi' }, h('b', { text: wrongIds().length }), h('small', { text: 'câu cần ôn lại' })))));
+
+  root.appendChild(h('div', { class: 'sec' }, h('h2', { text: '1 · Ôn kiến thức' }),
+    h('button', { class: 'tile', type: 'button', onclick: function(){ go('know'); } },
+      h('b', { text: 'Kiến thức cần nhớ' }), h('small', { text: 'Tóm tắt 4 phần của hướng dẫn ôn tập và các lưu ý hay gặp' }))));
+
+  var g1 = groupStat(MCQ_IDS), g2 = groupStat(TF_IDS);
+  root.appendChild(h('div', { class: 'sec' }, h('h2', { text: '2 · Luyện theo phần' }),
+    h('div', { class: 'grid2' },
+      partTile('Phần I · Trắc nghiệm', '4 lựa chọn · ' + MCQ_IDS.length + ' câu', g1.done, MCQ_IDS.length, function(){ startPractice('Phần I – Trắc nghiệm', MCQ_IDS); }),
+      partTile('Phần II · Đúng/Sai', '4 ý mỗi câu · ' + TF_IDS.length + ' câu', g2.done, TF_IDS.length, function(){ startPractice('Phần II – Đúng/Sai', TF_IDS); }))));
+
+  var tg = h('div', { class: 'grid2' });
+  TOPIC_ORDER.forEach(function(t){
+    var ids = ALL_IDS.filter(function(id){ return Q[id].topic === t; }), g = groupStat(ids), tt = g.r + g.w;
+    tg.appendChild(partTile(TOPICS[t], ids.length + ' câu' + (tt ? ' · đúng ' + pct(g.r, tt) + '%' : ''), g.done, ids.length,
+      function(){ startPractice(TOPICS[t].replace(/ \(.*\)$/, ''), ids); }));
+  });
+  root.appendChild(h('div', { class: 'sec' }, h('h2', { text: '3 · Luyện theo chủ đề' }), tg));
+
+  root.appendChild(h('div', { class: 'sec' }, h('h2', { text: '4 · Cài đặt luyện tập' }),
+    h('div', { class: 'card' },
+      toggle('Chấm ngay', 'Hiện đúng/sai và lời giải ngay sau khi chọn', st.instant, function(v){ st.instant = v; }),
+      toggle('Xáo thứ tự đáp án (Phần I)', 'Nhãn A–D được gắn lại theo thứ tự hiển thị', st.shuffleOpts, function(v){ st.shuffleOpts = v; }),
+      toggle('Xáo thứ tự câu hỏi', 'Mỗi lần luyện là một thứ tự khác', st.shuffleQs, function(v){ st.shuffleQs = v; }))));
+
+  root.appendChild(examCard());
+
+  var w = wrongIds(), mk = markedIds();
+  root.appendChild(h('div', { class: 'sec' }, h('h2', { text: '6 · Ôn tập & thống kê' }),
+    h('div', { class: 'grid2' },
+      partTile('Ôn lại câu sai', w.length + ' câu làm sai ở lần gần nhất', 0, 0, function(){ startPractice('Ôn lại câu sai', w); }),
+      partTile('Câu đã đánh dấu ★', mk.length + ' câu', 0, 0, function(){ startPractice('Câu đã đánh dấu', mk); }),
+      partTile('Thống kê', 'Tỉ lệ đúng theo chủ đề, câu hay sai, lịch sử thi thử', 0, 0, function(){ go('stats'); }))));
+  return root;
+}
+function partTile(title, sub, done, total, fn){
+  var t = h('button', { class: 'tile', type: 'button', onclick: fn }, h('b', { text: title }), h('small', { text: sub }));
+  if (total) t.appendChild(h('div', { class: 'meter', 'aria-hidden': 'true' }, h('i', { style: 'width:' + pct(done, total) + '%' })));
+  if (total) t.appendChild(h('small', { text: 'Đã làm ' + done + '/' + total }));
+  return t;
+}
+function examCard(){
+  var ex = store.settings.ex;
+  var sizes = ex.scope === 'mcq' ? [20,30,40,61] : ex.scope === 'tf' ? [5,10,15,25] : [20,30,40,86];
+  if (sizes.indexOf(Number(ex.size)) < 0) ex.size = sizes[1];
+  var p = examPlan(ex.scope, Number(ex.size));
+  var desc = (p.m ? p.m + ' câu trắc nghiệm' : '') + (p.m && p.t ? ' + ' : '') + (p.t ? p.t + ' câu đúng/sai' : '');
+  var card = h('div', { class: 'card' },
+    h('p', { style: 'margin:0 0 4px;color:var(--muted)', text: 'Mỗi lần bấm “Tạo đề mới” là một đề khác: câu hỏi được rút ngẫu nhiên và xáo trộn từ toàn bộ ngân hàng 86 câu.' }),
+    h('div', { class: 'lbl', text: 'Nội dung đề' }),
+    chipGroup([{ v: 'mix', l: 'Cả hai phần' }, { v: 'mcq', l: 'Chỉ Phần I' }, { v: 'tf', l: 'Chỉ Phần II' }], ex.scope,
+      function(v){ ex.scope = v; save(); render(true); }, 'Nội dung đề'),
+    h('div', { class: 'lbl', text: 'Số câu' }),
+    chipGroup(sizes.map(function(n){ return { v: n, l: (n === 86 || (ex.scope === 'mcq' && n === 61) || (ex.scope === 'tf' && n === 25)) ? 'Toàn bộ (' + n + ')' : String(n) }; }),
+      ex.size, function(v){ ex.size = Number(v); save(); render(true); }, 'Số câu'),
+    h('p', { class: 'hint', text: 'Đề này gồm ' + desc + (ex.timer ? ' · thời gian ' + p.n + ' phút.' : ' · không bấm giờ.') }),
+    h('div', { style: 'margin-top:6px' },
+      toggle('Đồng hồ đếm ngược', '1 phút cho mỗi câu', ex.timer, function(v){ ex.timer = v; render(true); }),
+      toggle('Xáo thứ tự đáp án (Phần I)', null, ex.shuffleOpts, function(v){ ex.shuffleOpts = v; }),
+      toggle('Chấm ngay từng câu', 'Thường tắt khi thi thử: kết quả chỉ hiện khi nộp bài', ex.instant, function(v){ ex.instant = v; })),
+    h('div', { style: 'margin-top:12px' }, h('button', { class: 'btn primary', type: 'button', style: 'width:100%;min-height:52px;font-size:1.05rem', onclick: startExam }, 'Tạo đề mới và bắt đầu')));
+  return h('div', { class: 'sec' }, h('h2', { text: '5 · Thi thử' }), card);
+}
+
+/* ---------- Kiến thức ---------- */
+function viewKnow(){
+  var root = h('div', { class: 'wrap kn' });
+  root.appendChild(h('div', { class: 'row between' }, h('button', { class: 'btn sm', type: 'button', 'aria-label': 'Về trang chủ', onclick: function(){ go('home'); } }, '‹ Trang chủ')));
+  root.appendChild(h('h1', { style: 'margin-top:14px', text: 'Kiến thức cần nhớ' }));
+  root.appendChild(h('p', { class: 'sub', text: 'Tóm tắt theo hướng dẫn ôn tập của lớp.' }));
+  KNOW.forEach(function(sec, i){
+    var kb = h('div', { class: 'kb' });
+    sec.b.forEach(function(x){
+      if (x[0] === 'p') kb.appendChild(h('p', { text: x[1] }));
+      else if (x[0] === 'h') kb.appendChild(h('h3', { text: x[1] }));
+      else kb.appendChild(h('ul', null, x[1].map(function(t){ return h('li', { text: t }); })));
+    });
+    root.appendChild(h('details', { open: i === 0 }, h('summary', { text: sec.t }), kb));
+  });
+  root.appendChild(h('button', { class: 'btn primary', type: 'button', style: 'width:100%;margin-top:8px', onclick: function(){ go('home'); } }, 'Bắt đầu luyện tập'));
+  return root;
+}
+
+/* ---------- Quiz ---------- */
+function viewQuiz(){
+  var s = S;
+  var root = h('div', { class: 'wrap' });
+  el.timer = s.deadline && !s.submitted ? h('span', { class: 'timer', 'aria-label': 'Thời gian còn lại', 'aria-live': 'off' }, '⏱ --:--') : null;
+  el.progTxt = h('span', { class: 'hint', style: 'margin:0' });
+  el.progBar = h('i');
+  var finishBtn = s.submitted
+    ? h('button', { class: 'btn sm primary', type: 'button', onclick: function(){ go('result'); } }, 'Kết quả')
+    : h('button', { class: 'btn sm primary', type: 'button', onclick: askFinish }, s.instant ? 'Kết thúc' : 'Nộp bài');
+  root.appendChild(h('div', { class: 'top' }, h('div', { class: 'in' },
+    h('div', { class: 'row', style: 'flex-wrap:nowrap' },
+      h('button', { class: 'btn sm', type: 'button', 'aria-label': 'Thoát về trang chủ', onclick: function(){
+        if (!S.submitted) persist(); stopTimer(); go('home'); } }, '‹ Thoát'),
+      h('div', { class: 'ttl', text: s.title + (s.submitted ? ' · xem lại' : '') }),
+      el.timer, finishBtn),
+    h('div', { class: 'row between', style: 'margin-top:8px;gap:10px;flex-wrap:nowrap' },
+      h('div', { class: 'bar-prog', style: 'flex:1', role: 'progressbar', 'aria-label': 'Tiến độ làm bài' }, el.progBar), el.progTxt))));
+  el.card = h('div');
+  el.nav = h('div');
+  el.navpanel = h('aside', { class: 'navpanel' + (navOpen ? ' open' : ''), 'aria-label': 'Bảng điều hướng câu hỏi' }, el.nav);
+  root.appendChild(h('div', { class: 'quiz' }, h('main', null, el.card), el.navpanel));
+
+  el.prev = h('button', { class: 'btn', type: 'button', 'aria-label': 'Câu trước', onclick: function(){ goQ(S.idx - 1); } }, '‹ Trước');
+  el.next = h('button', { class: 'btn primary', type: 'button', 'aria-label': 'Câu sau', onclick: function(){ goQ(S.idx + 1); } }, 'Sau ›');
+  el.navBtn = h('button', { class: 'btn navtoggle', type: 'button', 'aria-label': 'Mở bảng câu hỏi', 'aria-expanded': navOpen ? 'true' : 'false', onclick: function(){
+    navOpen = !navOpen; el.navpanel.classList.toggle('open', navOpen); el.navBtn.setAttribute('aria-expanded', navOpen ? 'true' : 'false'); } }, '▦ Bảng câu');
+  root.appendChild(h('div', { class: 'dock' }, h('div', { class: 'in' }, el.prev, h('div', { class: 'mid' }, el.navBtn), el.next)));
+  drawCard(true); drawNav(); drawProg();
+  return root;
+}
+function goQ(i){
+  if (!S) return;
+  if (i < 0 || i >= S.ids.length) return;
+  S.idx = i; kbRow = 0; persist(); drawCard(true); drawNav();
+}
+function drawProg(){
+  var s = S; if (!el.progBar) return;
+  var n = answeredCount(s);
+  el.progBar.style.width = pct(n, s.ids.length) + '%';
+  el.progTxt.textContent = 'Đã làm ' + n + '/' + s.ids.length;
+}
+function navState(s, id){
+  var q = Q[id], a = s.ans[id], e = evalQ(q, a);
+  if (isGraded(s, id)){
+    if (!e.answered) return 'skip';
+    if (e.full) return 'ok';
+    if (q.type === 'tf' && e.n > 0) return 'part';
+    return 'bad';
+  }
+  return e.answered ? 'done' : '';
+}
+function drawNav(){
+  var s = S; if (!el.nav) return;
+  el.nav.textContent = '';
+  var g = h('div', { class: 'ngrid' });
+  s.ids.forEach(function(id, i){
+    var st = navState(s, id), mk = store.marks.indexOf(id) >= 0;
+    g.appendChild(h('button', { class: 'nb ' + st + (mk ? ' mk' : '') + (i === s.idx ? ' cur' : ''), type: 'button',
+      'aria-label': 'Câu ' + (i + 1) + (mk ? ', đã đánh dấu' : '') + (st === 'ok' ? ', đúng' : st === 'bad' ? ', sai' : st === 'part' ? ', đúng một phần' : st === 'skip' ? ', chưa làm' : st === 'done' ? ', đã làm' : ''),
+      'aria-current': i === s.idx ? 'true' : null, onclick: function(){ goQ(i); } }, String(i + 1)));
+  });
+  el.nav.appendChild(h('div', { class: 'card' }, h('b', { text: 'Bảng câu hỏi' }), h('div', { style: 'height:10px' }), g,
+    h('div', { class: 'legend' },
+      h('span', null, h('i'), 'chưa làm'), h('span', null, h('i', { class: 'a' }), 'đã làm'),
+      h('span', null, h('i', { class: 'o' }), 'đúng'), h('span', null, h('i', { class: 'b' }), 'sai'),
+      h('span', null, h('i', { class: 'p' }), 'đúng một phần'), h('span', null, '★ đã đánh dấu'))));
+  el.prev.disabled = s.idx === 0;
+  el.next.disabled = s.idx === s.ids.length - 1;
+}
+function toggleMark(id){
+  var i = store.marks.indexOf(id);
+  if (i >= 0) store.marks.splice(i, 1); else store.marks.push(id);
+  save(); drawCard(); drawNav();
+}
+function drawCard(scroll){
+  var s = S, id = s.ids[s.idx], q = Q[id];
+  el.card.textContent = '';
+  var card = h('div', { class: 'card qcard' });
+  var marked = store.marks.indexOf(id) >= 0;
+  card.appendChild(h('div', { class: 'qhead' },
+    h('span', { class: 'qno', text: 'Câu ' + (s.idx + 1) + '/' + s.ids.length }),
+    h('span', { class: 'tag t', text: TOPICS[q.topic].replace(/ \(.*\)$/, '') }),
+    h('span', { class: 'tag', text: (q.type === 'mcq' ? 'Phần I' : 'Phần II') + ' · câu gốc ' + q.id }),
+    h('button', { class: 'mark', type: 'button', 'aria-pressed': marked ? 'true' : 'false', 'aria-label': marked ? 'Bỏ đánh dấu câu này' : 'Đánh dấu câu này', title: 'Đánh dấu để xem lại',
+      onclick: function(){ toggleMark(id); } }, marked ? '★' : '☆')));
+  card.appendChild(q.type === 'mcq' ? mcqBody(q, s) : tfBody(q, s));
+  el.card.appendChild(card);
+  if (scroll) window.scrollTo(0, 0);
+}
+function uncBlock(q){
+  if (!q.uncertain) return null;
+  return h('div', { class: 'unc' }, h('b', { text: 'Đáp án này chưa chắc chắn tuyệt đối – hãy đối chiếu với thầy/cô.' }),
+    q.uncertainNote ? h('div', { text: q.uncertainNote }) : null);
+}
+function tableEl(rows){
+  var head = rows[0], body = rows.slice(1);
+  return h('div', { class: 'tblwrap', tabindex: '0', role: 'region', 'aria-label': 'Bảng số liệu' },
+    h('table', { class: 'dt' },
+      h('thead', null, h('tr', null, head.map(function(c){ return h('th', { text: c }); }))),
+      h('tbody', null, body.map(function(r){ return h('tr', null, r.map(function(c){ return h('td', { text: c }); })); }))));
+}
+function figureEl(q){
+  var out = [];
+  var imgs = q.images || (q.imageUrl ? [{ src: q.imageUrl, cap: '' }] : null);
+  if (imgs) out.push(h('div', { class: 'imgs' }, imgs.map(function(im){
+    return h('figure', null,
+      h('img', { src: im.src, alt: im.cap || 'Hình minh hoạ', style: im.w ? 'width:min(100%,' + Math.round(im.w * 1.4) + 'px)' : null }),
+      im.cap ? h('figcaption', { text: im.cap }) : null);
+  })));
+  if (q.figure) out.push(h('div', { class: 'fig' }, h('b', { text: 'Mô tả hình' }), q.figure));
+  return out;
+}
+
+function mcqBody(q, s){
+  var id = q.id, graded = isGraded(s, id), locked = s.submitted || (s.instant && graded);
+  var order = s.optOrder[id], chosen = s.ans[id], wrap = h('div');
+  wrap.appendChild(h('div', { class: 'qtext', text: q.q }));
+  if (q.table) wrap.appendChild(tableEl(q.table));
+  var list = h('div', { class: 'opts', role: 'group', 'aria-label': 'Các đáp án' });
+  var correctShown = '';
+  order.forEach(function(orig, i){
+    var cls = 'opt';
+    if (graded){
+      if (orig === q.ans){ cls += ' right'; correctShown = LET[i]; }
+      else if (orig === chosen) cls += ' wrong';
+    } else if (orig === chosen) cls += ' sel';
+    if (locked) cls += ' locked';
+    list.appendChild(h('button', { class: cls, type: 'button', 'aria-pressed': orig === chosen ? 'true' : 'false', 'aria-disabled': locked ? 'true' : null,
+      'aria-label': 'Đáp án ' + LET[i] + ': ' + q.opts[orig],
+      onclick: function(){ if (!locked) choose(id, orig); } },
+      h('span', { class: 'L', text: LET[i] }), h('span', { text: q.opts[orig] })));
+  });
+  wrap.appendChild(list);
+  if (graded){
+    var ok = chosen === q.ans;
+    var fb = h('div', { class: 'fb ' + (ok ? 'ok' : 'bad'), role: 'status', 'aria-live': 'polite' },
+      h('strong', { text: ok ? '✓ Chính xác!' : (chosen ? '✗ Chưa đúng' : '✗ Chưa chọn đáp án') }),
+      ok ? null : h('div', { text: 'Đáp án đúng: ' + correctShown + '. ' + q.opts[q.ans] }),
+      h('div', { class: 'why' }, h('b', { text: 'Lời giải' }), h('div', { text: q.why })));
+    wrap.appendChild(fb);
+    var u = uncBlock(q); if (u) wrap.appendChild(u);
+  }
+  wrap.appendChild(h('div', { class: 'keys', text: 'Phím tắt: 1–4 hoặc A–D chọn đáp án · Enter câu tiếp · ← → chuyển câu' }));
+  return wrap;
+}
+
+function tfBody(q, s){
+  var id = q.id, graded = isGraded(s, id), locked = s.submitted || (s.instant && graded);
+  var a = s.ans[id] || [null,null,null,null], wrap = h('div');
+  wrap.appendChild(h('div', { class: 'qtext', text: q.stem }));
+  figureEl(q).forEach(function(x){ wrap.appendChild(x); });
+  if (q.table) wrap.appendChild(tableEl(q.table));
+  q.st.forEach(function(x, i){
+    var cls = 'stmt', chosen = a[i];
+    if (graded) cls += chosen === x.a ? ' ok' : ' bad';
+    else if (i === kbRow) cls += ' cur';
+    var bT = 'tfbtn', bF = 'tfbtn';
+    if (graded){
+      if (x.a === true) bT += ' right'; else bF += ' right';
+      if (chosen !== null && chosen !== x.a){ if (chosen === true) bT = 'tfbtn wrong'; else bF = 'tfbtn wrong'; }
+    } else { if (chosen === true) bT += ' sel'; if (chosen === false) bF += ' sel'; }
+    if (locked){ bT += ' locked'; bF += ' locked'; }
+    var row = h('div', { class: cls },
+      h('div', { class: 't' }, h('b', { text: SLET[i] + ')' }), h('span', { text: x.t })),
+      h('div', { class: 'tfb', role: 'group', 'aria-label': 'Ý ' + SLET[i] },
+        h('button', { class: bT, type: 'button', 'aria-pressed': chosen === true ? 'true' : 'false', 'aria-label': 'Ý ' + SLET[i] + ': Đúng', onclick: function(){ if (!locked){ kbRow = i; setTF(id, i, true); } } }, 'Đúng'),
+        h('button', { class: bF, type: 'button', 'aria-pressed': chosen === false ? 'true' : 'false', 'aria-label': 'Ý ' + SLET[i] + ': Sai', onclick: function(){ if (!locked){ kbRow = i; setTF(id, i, false); } } }, 'Sai')));
+    if (graded){
+      row.appendChild(h('div', { class: 'why' },
+        h('b', { text: (chosen === null ? 'Chưa chọn' : chosen === x.a ? 'Bạn chọn đúng' : 'Bạn chọn sai') + ' · đáp án: ' + (x.a ? 'Đúng' : 'Sai') }),
+        h('div', { text: x.why })));
+    }
+    wrap.appendChild(row);
+  });
+  if (graded){
+    var e = evalQ(q, s.ans[id]);
+    wrap.appendChild(h('div', { class: 'fb ' + (e.full ? 'ok' : 'bad'), role: 'status', 'aria-live': 'polite' },
+      h('strong', { text: 'Đúng ' + e.n + '/4 ý · ' + fmt(e.pts) + ' điểm' })));
+    var u = uncBlock(q); if (u) wrap.appendChild(u);
+  } else if (s.instant){
+    var full = a.every(function(v){ return v !== null; });
+    wrap.appendChild(h('div', { class: 'row', style: 'margin-top:6px' },
+      h('button', { class: 'btn primary', type: 'button', disabled: !full, onclick: function(){ gradeOne(id); drawCard(); drawNav(); drawProg(); } }, 'Chấm câu này'),
+      h('span', { class: 'hint', style: 'margin:0', text: full ? '' : 'Chọn Đúng/Sai cho cả 4 ý rồi bấm Chấm.' })));
+  }
+  wrap.appendChild(h('div', { class: 'keys', text: 'Phím tắt: 1–4 hoặc A–D chọn ý · T hoặc Đ = Đúng · S = Sai · Enter chấm/câu tiếp · ← → chuyển câu' }));
+  return wrap;
+}
+
+/* ---------- Kết quả ---------- */
+function verdict(x){ return x >= 8 ? 'Rất tốt!' : x >= 6.5 ? 'Khá tốt, cố thêm chút nữa.' : x >= 5 ? 'Đạt, nên ôn thêm các câu sai.' : 'Cần ôn thêm – xem lại lời giải các câu sai.'; }
+function viewResult(){
+  var s = S, sm = lastResult || summary(s), root = h('div', { class: 'wrap' });
+  var secs = Math.round(((s.end || Date.now()) - s.start) / 1000);
+  root.appendChild(h('div', { class: 'row between' }, h('button', { class: 'btn sm', type: 'button', onclick: function(){ go('home'); } }, '‹ Trang chủ')));
+  root.appendChild(h('div', { class: 'card hero', style: 'margin-top:12px' },
+    h('div', { class: 'tag t', text: s.title }),
+    h('div', { class: 'score', style: 'margin-top:8px' }, fmt(sm.score10), h('small', { text: ' / 10' })),
+    h('p', { text: verdict(sm.score10) }),
+    h('p', { text: 'Điểm thô: ' + fmt(sm.pts) + '/' + fmt(sm.max) + ' (trắc nghiệm 0,25 điểm/câu; đúng/sai theo thang 0,1 · 0,25 · 0,5 · 1,0)' }),
+    h('div', { class: 'kpis' },
+      h('div', { class: 'kpi' }, h('b', { text: (s.ids.length - sm.wrong.length) + '/' + s.ids.length }), h('small', { text: 'câu đúng hoàn toàn' })),
+      h('div', { class: 'kpi' }, h('b', { text: mmss(secs) }), h('small', { text: 'thời gian làm bài' })),
+      h('div', { class: 'kpi' }, h('b', { text: sm.wrong.length }), h('small', { text: 'câu cần xem lại' })))));
+  var parts = [];
+  if (sm.mN) parts.push(h('div', { class: 'brow' }, h('span', { text: 'Phần I – Trắc nghiệm: ' + sm.mOk + '/' + sm.mN + ' câu đúng' }), h('b', { text: pct(sm.mOk, sm.mN) + '%' }),
+    h('div', { class: 'bar-prog' }, h('i', { class: 'g', style: 'width:' + pct(sm.mOk, sm.mN) + '%' }))));
+  if (sm.tN) parts.push(h('div', { class: 'brow' }, h('span', { text: 'Phần II – Đúng/Sai: ' + sm.tFull + '/' + sm.tN + ' câu đúng cả 4 ý · ' + sm.tItemsOk + '/' + sm.tItems + ' ý đúng' }), h('b', { text: pct(sm.tItemsOk, sm.tItems) + '%' }),
+    h('div', { class: 'bar-prog' }, h('i', { class: 'g', style: 'width:' + pct(sm.tItemsOk, sm.tItems) + '%' }))));
+  TOPIC_ORDER.forEach(function(t){
+    var b = sm.byTopic[t]; if (!b.n) return;
+    parts.push(h('div', { class: 'brow' }, h('span', { text: TOPICS[t].replace(/ \(.*\)$/, '') + ': ' + b.ok + '/' + b.n }), h('b', { text: pct(b.ok, b.n) + '%' }),
+      h('div', { class: 'bar-prog' }, h('i', { class: 'g', style: 'width:' + pct(b.ok, b.n) + '%' }))));
+  });
+  root.appendChild(h('div', { class: 'card', style: 'margin-top:12px' }, h('h2', { text: 'Chi tiết' }), parts));
+  root.appendChild(h('div', { class: 'row', style: 'margin-top:14px' },
+    h('button', { class: 'btn primary', type: 'button', onclick: function(){ S.idx = 0; view = 'quiz'; navOpen = false; render(); } }, 'Xem lại từng câu'),
+    sm.wrong.length ? h('button', { class: 'btn', type: 'button', onclick: function(){ startPractice('Làm lại các câu sai', sm.wrong.slice().sort(function(a, b){ return a - b; })); } }, 'Làm lại các câu sai') : null,
+    s.mode === 'exam' ? h('button', { class: 'btn', type: 'button', onclick: startExam }, 'Đề thi thử mới') : null));
+  root.appendChild(h('div', { class: 'sec' }, h('h2', { text: sm.wrong.length ? 'Các câu cần xem lại (' + sm.wrong.length + ')' : 'Không có câu sai nào – xuất sắc!' })));
+  sm.wrong.forEach(function(id){
+    var q = Q[id], i = s.ids.indexOf(id), e = evalQ(q, s.ans[id]);
+    var d = h('details', { class: 'rev' });
+    var label = !e.answered ? 'chưa làm' : q.type === 'tf' ? 'đúng ' + e.n + '/4 ý' : 'sai';
+    d.appendChild(h('summary', null,
+      h('span', { class: 'sm', text: 'Câu ' + (i + 1) + ' (câu gốc ' + id + '): ' + (q.type === 'mcq' ? q.q : q.stem) }),
+      h('span', { class: 'res', text: label })));
+    var done = false;
+    d.addEventListener('toggle', function(){
+      if (d.open && !done){ done = true; d.appendChild(h('div', { class: 'body' }, q.type === 'mcq' ? mcqBody(q, s) : tfBody(q, s))); }
+    });
+    root.appendChild(d);
+  });
+  return root;
+}
+
+/* ---------- Thống kê ---------- */
+function viewStats(){
+  var root = h('div', { class: 'wrap' });
+  root.appendChild(h('div', { class: 'row between' }, h('button', { class: 'btn sm', type: 'button', onclick: function(){ go('home'); } }, '‹ Trang chủ')));
+  root.appendChild(h('h1', { style: 'margin-top:14px', text: 'Thống kê' }));
+  var all = groupStat(ALL_IDS), tot = all.r + all.w;
+  root.appendChild(h('div', { class: 'card' },
+    h('div', { class: 'kpis', style: 'margin-top:0' },
+      h('div', { class: 'kpi' }, h('b', { text: store.log.length }), h('small', { text: 'lần làm bài' })),
+      h('div', { class: 'kpi' }, h('b', { text: tot }), h('small', { text: 'lượt trả lời' })),
+      h('div', { class: 'kpi' }, h('b', { text: tot ? pct(all.r, tot) + '%' : '–' }), h('small', { text: 'tỉ lệ đúng' })))));
+  var tb = h('div', { class: 'card', style: 'margin-top:12px' }, h('h2', { text: 'Tỉ lệ đúng theo chủ đề' }));
+  TOPIC_ORDER.forEach(function(t){
+    var ids = ALL_IDS.filter(function(id){ return Q[id].topic === t; }), g = groupStat(ids), n = g.r + g.w;
+    tb.appendChild(h('div', { class: 'brow' }, h('span', { text: TOPICS[t].replace(/ \(.*\)$/, '') + ' · đã làm ' + g.done + '/' + ids.length }),
+      h('b', { text: n ? pct(g.r, n) + '%' : '–' }),
+      h('div', { class: 'bar-prog' }, h('i', { class: 'g', style: 'width:' + (n ? pct(g.r, n) : 0) + '%' }))));
+  });
+  [['Phần I – Trắc nghiệm', MCQ_IDS], ['Phần II – Đúng/Sai', TF_IDS]].forEach(function(p){
+    var g = groupStat(p[1]), n = g.r + g.w;
+    tb.appendChild(h('div', { class: 'brow' }, h('span', { text: p[0] + ' · đã làm ' + g.done + '/' + p[1].length }), h('b', { text: n ? pct(g.r, n) + '%' : '–' }),
+      h('div', { class: 'bar-prog' }, h('i', { class: 'g', style: 'width:' + (n ? pct(g.r, n) : 0) + '%' }))));
+  });
+  root.appendChild(tb);
+
+  var worst = ALL_IDS.filter(function(id){ return store.hist[id] && store.hist[id].w > 0; })
+    .sort(function(a, b){ return store.hist[b].w - store.hist[a].w || a - b; }).slice(0, 10);
+  var wc = h('div', { class: 'card', style: 'margin-top:12px' }, h('h2', { text: 'Các câu hay sai nhất' }));
+  if (!worst.length) wc.appendChild(h('p', { class: 'hint', text: 'Chưa có câu nào bị sai. Hãy làm thêm vài câu.' }));
+  else wc.appendChild(h('ul', { class: 'list' }, worst.map(function(id){
+    var q = Q[id], x = store.hist[id];
+    return h('li', null, h('div', { class: 'tx' }, h('b', { text: 'Câu ' + id + ' · ' }), (q.type === 'mcq' ? q.q : q.stem).slice(0, 110) + ((q.type === 'mcq' ? q.q : q.stem).length > 110 ? '…' : ''),
+      h('br'), h('small', { text: 'Sai ' + x.w + ' lần · đúng ' + x.r + ' lần' })),
+      h('button', { class: 'btn sm', type: 'button', onclick: function(){ startPractice('Câu ' + id, [id]); } }, 'Luyện'));
+  })));
+  if (worst.length) wc.appendChild(h('div', { style: 'margin-top:10px' }, h('button', { class: 'btn', type: 'button', onclick: function(){ startPractice('Các câu hay sai nhất', worst.slice().sort(function(a, b){ return a - b; })); } }, 'Luyện cả danh sách này')));
+  root.appendChild(wc);
+
+  var lc = h('div', { class: 'card', style: 'margin-top:12px' }, h('h2', { text: 'Lịch sử làm bài gần đây' }));
+  if (!store.log.length) lc.appendChild(h('p', { class: 'hint', text: 'Chưa có bài nào được nộp.' }));
+  else lc.appendChild(h('ul', { class: 'list' }, store.log.slice(0, 10).map(function(l){
+    var d = new Date(l.t), p2 = function(n){ return (n < 10 ? '0' : '') + n; };
+    return h('li', null, h('div', { class: 'tx' }, h('b', { text: l.title }), h('br'),
+      h('small', { text: p2(d.getDate()) + '/' + p2(d.getMonth() + 1) + '/' + d.getFullYear() + ' ' + p2(d.getHours()) + ':' + p2(d.getMinutes()) + ' · ' + l.ok + '/' + l.n + ' câu đúng · ' + mmss(l.secs) })),
+      h('b', { text: fmt(l.score10) + '/10' }));
+  })));
+  root.appendChild(lc);
+  root.appendChild(h('div', { style: 'margin-top:18px' }, h('button', { class: 'btn danger', type: 'button', onclick: function(){
+    confirmBox('Xoá toàn bộ tiến độ?', 'Lịch sử làm bài, thống kê, câu sai và các câu đã đánh dấu sẽ bị xoá. Không thể hoàn tác.', 'Xoá tiến độ', function(){
+      store.hist = {}; store.marks = []; store.log = []; store.cur = null; save(); render(); }, 'Giữ lại', 'danger'); } }, 'Xoá toàn bộ tiến độ')));
+  return root;
+}
+
+/* ============ Phím tắt ============ */
+document.addEventListener('keydown', function(e){
+  if (modalOpen){
+    if (e.key === 'Escape'){ e.preventDefault(); closeModal(); }
+    else if (e.key === 'Tab'){
+      var f = modalOpen.ov.querySelectorAll('button');
+      if (f.length){ var first = f[0], last = f[f.length - 1];
+        if (e.shiftKey && document.activeElement === first){ e.preventDefault(); last.focus(); }
+        else if (!e.shiftKey && document.activeElement === last){ e.preventDefault(); first.focus(); } }
+    }
+    return;
+  }
+  if (view !== 'quiz' || !S || e.ctrlKey || e.metaKey || e.altKey) return;
+  var k = e.key, s = S, id = s.ids[s.idx], q = Q[id], ae = document.activeElement;
+  var onAnswerBtn = ae && ae.classList && (ae.classList.contains('opt') || ae.classList.contains('tfbtn'));
+  var onOtherBtn = ae && ae.tagName === 'BUTTON' && !onAnswerBtn;
+  if (k === 'Enter'){
+    if (onOtherBtn) return;
+    e.preventDefault();
+    if (q.type === 'tf' && s.instant && !isGraded(s, id)){
+      var a = s.ans[id];
+      if (a && a.every(function(v){ return v !== null; })){ gradeOne(id); drawCard(); drawNav(); drawProg(); return; }
+    }
+    goQ(s.idx + 1); return;
+  }
+  if (k === 'ArrowRight'){ e.preventDefault(); goQ(s.idx + 1); return; }
+  if (k === 'ArrowLeft'){ e.preventDefault(); goQ(s.idx - 1); return; }
+  var up = k.length === 1 ? k.toUpperCase() : k, n = -1;
+  if (up >= '1' && up <= '4') n = Number(up) - 1;
+  else if (up >= 'A' && up <= 'D') n = up.charCodeAt(0) - 65;
+  if (q.type === 'mcq'){
+    if (n >= 0){
+      var locked = s.submitted || (s.instant && isGraded(s, id));
+      if (!locked){ e.preventDefault(); choose(id, s.optOrder[id][n]); }
+    }
+    return;
+  }
+  var lockedTF = s.submitted || (s.instant && isGraded(s, id));
+  if (lockedTF) return;
+  if (n >= 0){ e.preventDefault(); kbRow = n; drawCard(); return; }
+  if (up === 'T' || up === 'Đ' || up === 'Y'){ e.preventDefault(); setTF(id, kbRow, true); return; }
+  if (up === 'S' || up === 'F'){ e.preventDefault(); setTF(id, kbRow, false); }
+});
+
+document.addEventListener('visibilitychange', function(){ if (!document.hidden) tick(); });
+window.addEventListener('pagehide', function(){ if (S && !S.submitted) persist(); });
+
+render();
+})();
+</script>
+</body>
+</html>
